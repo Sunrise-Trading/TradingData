@@ -32,7 +32,7 @@ const stock2Configs: TradingPlans.PlanConfigs = {
 };
 
 export const stockSelections: string[] = [
-    'ANT', 'NVDA', 'XP'
+    'TSLA', 'SMMT'
 ];
 
 const nvdakeysupport = 150;
@@ -43,8 +43,10 @@ const amdyhigh = 594;
 const amd200ma = 430;
 const amdfinaltarget = 400;
 const amdpmlow = 451;
-const amznshort = 300;
-const xplevel = 16.64;
+const tslago = 414.23;
+
+const smmtshort = 18.15;
+const smmtshortmidpoint = 17.32;
 
 export const stocksTradingPlans: TradingPlans.TradingPlans[] = [
     {
@@ -308,15 +310,15 @@ export const stocksTradingPlans: TradingPlans.TradingPlans[] = [
 
     },
     {
-        symbol: 'XP',
+        symbol: 'SMMT',
         strongHold: false,
         bookmapPatternsToMonitor: [],
         analysis: {
-            gap: { pdc: 14.39 },
+            gap: { pdc: 10 },
             usePremarketKeyLevel: 0,
             watchAreas: [],
             noTradeZones: [],
-            singleMomentumKeyLevel: [{ high: xplevel, low: xplevel }],
+            singleMomentumKeyLevel: [{ high: smmtshort, low: smmtshort }],
             zoneNearEdge: { zoneIsFar: true, high: 0, low: 0 },
             dualMomentumKeyLevels: [],
             defaultRiskLevels: [],
@@ -324,7 +326,7 @@ export const stocksTradingPlans: TradingPlans.TradingPlans[] = [
             waitForOfferRetest: "no",
         },
         vwapCorrection: { open: 0, volumeSum: 0, tradingSum: 0 },
-        marketCapInMillions: 10000,
+        marketCapInMillions: 15000,
         atr: {
             average: 1.11,
             mutiplier: 1,
@@ -350,26 +352,24 @@ export const stocksTradingPlans: TradingPlans.TradingPlans[] = [
                 longVwapPushdownFail: { waitForClose: true },
             },
         },
-        corePlan: `use gap level 16.64 as key level. 
-        short a bid breakdown below 16.64.
-        long if a bid near 16.64 hold: retest and hold, lift the price. ideally a bid below 16.64
-        large gap up, wait for a pullback first`,
+        corePlan: `gap and crap as under key level and 5.88 ATR gap up. short first bid breakdown.
+        target 16.5. use a bid below 18.15 for long as well, and flip short if we lose it`,
         short: {
             enabled: true,
             firstTargetToAdd: TradingPlans.PriceIndicator.Vwap,
             finalTargets: [
-                { text: "16", partialCount: 1, atr: 0, rrr: 0, level: 16 },
+                { text: "16.5", partialCount: 1, atr: 0, rrr: 0, level: 16.5 },
                 { text: "15.8", partialCount: 1, atr: 0, rrr: 0, level: 15.8 },
             ],
             gapAndCrapPlan: {
-                extendedGapUpInAtr: 3,
-                midpointCheck: 15.5,
+                extendedGapUpInAtr: 5.8,
+                midpointCheck: smmtshortmidpoint,
                 coreCount: 0,
-                coreTarget: 15.7,
+                coreTarget: 16.5,
                 runnerCount: 0,
                 runnerTriggerCondition: "below vwap",
                 planConfigs: stock1Configs,
-                resistance: { high: xplevel, low: 16 },
+                resistance: { high: smmtshort, low: smmtshortmidpoint },
             },
             levelMomentumPlan: createDefaultLevelMomentumPlan(stock1Configs),
         },
@@ -377,18 +377,105 @@ export const stocksTradingPlans: TradingPlans.TradingPlans[] = [
             enabled: true,
             firstTargetToAdd: "-1",
             finalTargets: [
-                { text: "18", partialCount: 1, atr: 0, rrr: 0, level: 18 },
-                { text: "18.78", partialCount: 1, atr: 0, rrr: 0, level: 18.78 },
+                { text: "19", partialCount: 1, atr: 0, rrr: 0, level: 19 },
+                { text: "19.13", partialCount: 1, atr: 0, rrr: 0, level: 19.13 },
             ],
             gapAndGoPlan: {
-                midpointCheck: 18,
-                nearAboveConsolidationRange: "gap level",
+                midpointCheck: 19.5,
+                nearAboveConsolidationRange: "pivot high 18.15",
                 coreCount: 0,
-                coreTarget: 18,
+                coreTarget: 20,
                 runnerCount: 0,
                 runnerTriggerCondition: "hold above pm high",
                 planConfigs: stock1Configs,
-                support: { high: 17, low: xplevel },
+                support: { high: 19.5, low: smmtshort },
+            },
+            levelMomentumPlan: createDefaultLevelMomentumPlan(stock1Configs),
+        },
+    },
+    {
+        symbol: 'TSLA',
+        strongHold: false,
+        bookmapPatternsToMonitor: [],
+        analysis: {
+            gap: { pdc: 400 },
+            usePremarketKeyLevel: 0,
+            watchAreas: [],
+            noTradeZones: [],
+            singleMomentumKeyLevel: [{ high: tslago, low: tslago }],
+            zoneNearEdge: { zoneIsFar: true, high: 0, low: 0 },
+            dualMomentumKeyLevels: [],
+            defaultRiskLevels: [],
+            waitForBidRetest: "no",
+            waitForOfferRetest: "no",
+        },
+        vwapCorrection: { open: 0, volumeSum: 0, tradingSum: 0 },
+        marketCapInMillions: 10000,
+        atr: {
+            average: 1.11,
+            mutiplier: 1,
+            minimumMultipler: 1,
+            maxQuantity: -1,
+        },
+        keyLevels: { zones: [{ high: 416, low: 414, label: "gap and go", color: "green" }], otherLevels: [] },
+        fixedShares: [25, 50, 100, 150, 200, 300, 400],
+        defaultConfigs: stock1Configs,
+        tradebooksConfig: {
+            level_open_vwap: {
+                shortVwapBounceFail: { waitForClose: true },
+            },
+            open_level_vwap: {
+                shortVwapBounceFail: { waitForClose: true },
+                longOpenDrive: {},
+            },
+            vwap_level_open: {
+                shortOpenDrive: {},
+                longVwapPushdownFail: { waitForClose: true },
+            },
+            vwap_open_level: {
+                longVwapPushdownFail: { waitForClose: true },
+            },
+        },
+        corePlan: `above 414.23, long only as gap and go, stop using a bid near under 414, slip short if stop out. 
+        near below 414.23, short first bid breakdown as a scalp with tight stop. flip long if reclaim bids
+        best setup is long/short near 414. otherwise, need a deeper pullback to 400 to set up for a slower long.
+        update: TSLA is stronger than SPY during selloff, so long only.`,
+        short: {
+            enabled: false,
+            firstTargetToAdd: TradingPlans.PriceIndicator.Vwap,
+            finalTargets: [
+                { text: "407", partialCount: 1, atr: 0, rrr: 0, level: 407 },
+                { text: "400", partialCount: 1, atr: 0, rrr: 0, level: 400 },
+            ],
+            /*
+            gapAndCrapPlan: {
+                extendedGapUpInAtr: 0.6,
+                midpointCheck: 407,
+                coreCount: 0,
+                coreTarget: 400,
+                runnerCount: 0,
+                runnerTriggerCondition: "below vwap",
+                planConfigs: stock1Configs,
+                resistance: { high: tslago, low: 407 },
+            },*/
+            levelMomentumPlan: createDefaultLevelMomentumPlan(stock1Configs),
+        },
+        long: {
+            enabled: true,
+            firstTargetToAdd: "-1",
+            finalTargets: [
+                { text: "418", partialCount: 1, atr: 0, rrr: 0, level: 418 },
+                { text: "425", partialCount: 1, atr: 0, rrr: 0, level: 425 },
+            ],
+            gapAndGoPlan: {
+                midpointCheck: 416,
+                nearAboveConsolidationRange: "gap level",
+                coreCount: 0,
+                coreTarget: 418,
+                runnerCount: 0,
+                runnerTriggerCondition: "hold above pm high",
+                planConfigs: stock1Configs,
+                support: { high: 406, low: 400 },
             },
             levelMomentumPlan: createDefaultLevelMomentumPlan(stock1Configs),
         },
