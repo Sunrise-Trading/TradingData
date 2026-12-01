@@ -60,6 +60,7 @@ export const marketCaps = {
     CNC: 13000,
     CRWD: 83000,
     CRWV: 31000,
+    CBRS: 20000,
     CRM: 316000,
     DAL: 30000,
     DELL: 77000,
