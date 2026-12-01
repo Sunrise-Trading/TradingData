@@ -98,6 +98,7 @@ export const stocksTradingPlans: TradingPlans.TradingPlans[] = [
         3. 2 bids reclaim above 150`,
         short: {
             enabled: false,
+            entryAreas: [],
             firstTargetToAdd: TradingPlans.PriceIndicator.PremarketLow,
             finalTargets: [
                 { text: "143.73", partialCount: 1, atr: 0, rrr: 0, level: 143.73 },
@@ -118,6 +119,7 @@ export const stocksTradingPlans: TradingPlans.TradingPlans[] = [
         },
         long: {
             enabled: true,
+            entryAreas: [],
             firstTargetToAdd: "-1",
             finalTargets: [
                 { text: "160", partialCount: 1, atr: 0, rrr: 0, level: 160 },
@@ -184,6 +186,7 @@ export const stocksTradingPlans: TradingPlans.TradingPlans[] = [
         if AMD reclaim 468, go long when bids below to form. flip short if those bids lose `,
         short: {
             enabled: true,
+            entryAreas: [],
             firstTargetToAdd: TradingPlans.PriceIndicator.PremarketLow,
             finalTargets: [
                 { text: "pm low", partialCount: 1, atr: 0, rrr: 0, level: amdpmlow },
@@ -203,6 +206,7 @@ export const stocksTradingPlans: TradingPlans.TradingPlans[] = [
         },
         long: {
             enabled: false,
+            entryAreas: [],
             firstTargetToAdd: "-1",
             finalTargets: [
                 { text: "yesterday high", partialCount: 1, atr: 0, rrr: 0, level: amdyhigh },
@@ -270,6 +274,7 @@ export const stocksTradingPlans: TradingPlans.TradingPlans[] = [
         3. 83 bid lift the price`,
         short: {
             enabled: false,
+            entryAreas: [],
             firstTargetToAdd: "-1",
             finalTargets: [
                 { text: "pm low", partialCount: 1, atr: 0, rrr: 0, level: 81.5 },
@@ -290,6 +295,7 @@ export const stocksTradingPlans: TradingPlans.TradingPlans[] = [
         },
         long: {
             enabled: true,
+            entryAreas: [],
             firstTargetToAdd: "-1",
             finalTargets: [
                 { text: "90", partialCount: 1, atr: 0, rrr: 0, level: 90 },
@@ -356,6 +362,7 @@ export const stocksTradingPlans: TradingPlans.TradingPlans[] = [
         target 16.5. use a bid below 18.15 for long as well, and flip short if we lose it`,
         short: {
             enabled: true,
+            entryAreas: [],
             firstTargetToAdd: TradingPlans.PriceIndicator.Vwap,
             finalTargets: [
                 { text: "16.5", partialCount: 1, atr: 0, rrr: 0, level: 16.5 },
@@ -375,6 +382,7 @@ export const stocksTradingPlans: TradingPlans.TradingPlans[] = [
         },
         long: {
             enabled: true,
+            entryAreas: [],
             firstTargetToAdd: "-1",
             finalTargets: [
                 { text: "19", partialCount: 1, atr: 0, rrr: 0, level: 19 },
@@ -442,6 +450,7 @@ export const stocksTradingPlans: TradingPlans.TradingPlans[] = [
         update: TSLA is stronger than SPY during selloff, so long only.`,
         short: {
             enabled: false,
+            entryAreas: [],
             firstTargetToAdd: TradingPlans.PriceIndicator.Vwap,
             finalTargets: [
                 { text: "407", partialCount: 1, atr: 0, rrr: 0, level: 407 },
@@ -462,6 +471,7 @@ export const stocksTradingPlans: TradingPlans.TradingPlans[] = [
         },
         long: {
             enabled: true,
+            entryAreas: [],
             firstTargetToAdd: "-1",
             finalTargets: [
                 { text: "418", partialCount: 1, atr: 0, rrr: 0, level: 418 },

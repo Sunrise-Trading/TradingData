@@ -23,14 +23,59 @@ npm install
 
 ## Daily setup levels
 
+Set `entryAreas` directly inside each stock's `long` and `short` objects in
+`dataPusher/data.ts`. These are the allowed entry prices for that direction in
+Bookmap. For example:
+
+```ts
+long: {
+    enabled: true,
+    entryAreas: [
+        { low: 100, high: 105 },
+        { low: 110, high: 999999 },
+    ],
+    // firstTargetToAdd, finalTargets, setups, etc.
+},
+short: {
+    enabled: true,
+    entryAreas: [
+        { low: 95, high: 100 },
+        { low: 0, high: 90 },
+    ],
+    // firstTargetToAdd, finalTargets, setups, etc.
+},
+```
+
+Both `low` and `high` are required and inclusive. Use a very small low or very
+large high for an effectively open-ended area. Bounds must be finite numbers,
+with `low <= high`. Entry is allowed if any area matches. Areas can overlap or
+appear in any order. `entryAreas` is required on both directions and defaults
+to `[]`, which blocks all entries for that direction until you fill it in.
+Older configuration payloads without the field also default to `[]` in Bookmap.
+
+Configured areas replace those setup entry boundaries across regular-session
+entries, adds, partial reloads, Swap reentries and pending-entry replacements.
+Other entry requirements still apply. The executable quote/estimate is checked
+for market entries, and the normal one-cent order buffer is capped at the area's
+edge. Market/stop fills can slip beyond the validated price. Existing working
+orders are not automatically canceled if the configuration changes. Independent
+extended-hours limit controls do not use these regular-session rules.
+
+Bookmap draws each enabled long entry area in green and each enabled short entry
+area in red. Setup support/resistance zones are no longer drawn automatically.
+Separate custom `keyLevels.zones` remain available.
+
+These are manual areas: the bot does not calculate them from entries, targets,
+or `midpointCheck`. No stock-specific areas are supplied automatically.
+
 Fill `midpointCheck` directly in each setup. Set it halfway between the setup's
 trigger price and the nearest edge of the planned target area.
 Use its high for shorts and its low for longs. **Below the midpoint is too
 late for the opening short; above it is too late for the opening long.**
 For example, a short setup with a 181.46 trigger and a 170–165 target area has a
 midpoint of 175.73.
-Zero values are unfilled placeholders. These are planning reminders;
-bot enforcement is not wired up yet.
+Zero values are unfilled placeholders. `midpointCheck` remains a chart reminder;
+use the direction's `entryAreas` to enforce allowed prices.
 
 ## Deploy
 
