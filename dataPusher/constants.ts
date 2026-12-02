@@ -130,6 +130,7 @@ export const marketCaps = {
     LCID: 7000,
     LRCX: 262000,
     LMT: 107000,
+    RKT: 45000,
     M: 5000,
     MCD: 255000,
     MMM: 74000,
