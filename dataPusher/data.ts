@@ -32,7 +32,7 @@ const stock2Configs: TradingPlans.PlanConfigs = {
 };
 
 export const stockSelections: string[] = [
-    'GTLB', 'RKT', 'NVDA'
+    'MSTR', 'CRWD'
 ];
 
 const nvdakeysupport = 150;
@@ -46,13 +46,13 @@ const amdpmlow = 451;
 const tslago = 414.23;
 const tslamidpoint = 423;
 
-const gtlblevel = 58;
-const gtlbmidlong = 63.59;
-const gtlbmidshort = 53;
+const mstrlevel = 80;
+const mstrmidlong = 73.6;
+const mstrmidshort = 53;
 
-const rktlevel = 15.95;
-const rktmidshort = 15.67;
-const rktmidlong = 17;
+const crwdlevel = 256.73;
+const crwdshort = 250;
+const crwdmidlong = 284;
 
 export const stocksTradingPlans: TradingPlans.TradingPlans[] = [
     {
@@ -321,15 +321,15 @@ export const stocksTradingPlans: TradingPlans.TradingPlans[] = [
 
     },
     {
-        symbol: 'GTLB',
+        symbol: 'MSTR',
         strongHold: false,
         bookmapPatternsToMonitor: [],
         analysis: {
-            gap: { pdc: 47 },
+            gap: { pdc: 83 },
             usePremarketKeyLevel: 0,
             watchAreas: [],
             noTradeZones: [],
-            singleMomentumKeyLevel: [{ high: gtlblevel, low: gtlblevel }],
+            singleMomentumKeyLevel: [{ high: mstrlevel, low: mstrlevel }],
             zoneNearEdge: { zoneIsFar: true, high: 0, low: 0 },
             dualMomentumKeyLevels: [],
             defaultRiskLevels: [],
@@ -337,15 +337,15 @@ export const stocksTradingPlans: TradingPlans.TradingPlans[] = [
             waitForOfferRetest: "no",
         },
         vwapCorrection: { open: 0, volumeSum: 0, tradingSum: 0 },
-        marketCapInMillions: Constants.marketCaps.GTLB,
+        marketCapInMillions: Constants.marketCaps.MSTR,
         atr: {
-            average: 2.4,
+            average: 8,
             mutiplier: 1,
             minimumMultipler: 1,
             maxQuantity: -1,
         },
         keyLevels: { zones: [], otherLevels: [] },
-        fixedShares: [50, 100, 200, 300, 400, 600],
+        fixedShares: [50, 100, 200, 300, 400],
         defaultConfigs: stock1Configs,
         tradebooksConfig: {
             level_open_vwap: {
@@ -363,59 +363,58 @@ export const stocksTradingPlans: TradingPlans.TradingPlans[] = [
                 longVwapPushdownFail: { waitForClose: true },
             },
         },
-        corePlan: `long above 58, target 60, then pm high
-        short below 58, target 55.5, then 50.`,
+        corePlan: `momentum short below 70.37. for long, must wait for a retest or use a bid below 70.37`,
         short: {
             enabled: true,
-            entryAreas: [{ high: gtlblevel, low: gtlbmidshort }],
+            entryAreas: [{ high: mstrlevel, low: mstrmidshort }],
             firstTargetToAdd: TradingPlans.PriceIndicator.Vwap,
             finalTargets: [
-                { text: "mid point", partialCount: 1, atr: 0, rrr: 0, level: gtlbmidshort },
-                { text: "50", partialCount: 1, atr: 0, rrr: 0, level: 50 },
+                { text: "65", partialCount: 1, atr: 0, rrr: 0, level: 65 },
+                { text: "60", partialCount: 1, atr: 0, rrr: 0, level: 60 },
             ],
-            gapAndCrapPlan: {
-                extendedGapUpInAtr: 4,
-                midpointCheck: gtlbmidshort,
+            gapDownAndGoDownPlan: {
+                buyersTrappedBelowThisLevel: mstrlevel,
+                midpointCheck: mstrmidshort,
                 coreCount: 0,
-                coreTarget: 106.77,
+                coreTarget: 65,
                 runnerCount: 0,
                 runnerTriggerCondition: "below vwap",
                 planConfigs: stock1Configs,
-                resistance: { high: gtlblevel, low: gtlbmidshort },
+                resistance: { high: mstrlevel, low: mstrmidshort },
             },
             levelMomentumPlan: createDefaultLevelMomentumPlan(stock1Configs),
         },
         long: {
             enabled: true,
-            entryAreas: [{ high: gtlbmidlong, low: gtlblevel }],
+            entryAreas: [{ high: mstrmidlong, low: mstrlevel }],
             firstTargetToAdd: "-1",
             finalTargets: [
-                { text: "pm high", partialCount: 1, atr: 0, rrr: 0, level: 62.5 },
-                { text: "60", partialCount: 1, atr: 0, rrr: 0, level: 60 },
+                { text: "74", partialCount: 1, atr: 0, rrr: 0, level: 74 },
+                { text: "76", partialCount: 1, atr: 0, rrr: 0, level: 76 },
             ],
-            gapAndGoPlan: {
-                midpointCheck: gtlbmidlong,
-                nearAboveConsolidationRange: "pivot high 58",
+            gapDownAndGoUpPlan: {
+                midpointCheck: mstrmidlong,
+                nearAboveSupport: { high: mstrmidlong, low: mstrlevel },
                 coreCount: 0,
-                coreTarget: 62.5,
+                coreTarget: 75,
                 runnerCount: 0,
                 runnerTriggerCondition: "hold above pm high",
                 planConfigs: stock1Configs,
-                support: { high: gtlbmidlong, low: gtlblevel },
+                support: { high: mstrmidlong, low: mstrlevel },
             },
             levelMomentumPlan: createDefaultLevelMomentumPlan(stock1Configs),
         },
     },
     {
-        symbol: 'RKT',
+        symbol: 'CRWD',
         strongHold: false,
         bookmapPatternsToMonitor: [],
         analysis: {
-            gap: { pdc: 15 },
+            gap: { pdc: 239 },
             usePremarketKeyLevel: 0,
             watchAreas: [],
             noTradeZones: [],
-            singleMomentumKeyLevel: [{ high: rktlevel, low: rktlevel }],
+            singleMomentumKeyLevel: [{ high: crwdlevel, low: crwdlevel }],
             zoneNearEdge: { zoneIsFar: true, high: 0, low: 0 },
             dualMomentumKeyLevels: [],
             defaultRiskLevels: [],
@@ -423,15 +422,15 @@ export const stocksTradingPlans: TradingPlans.TradingPlans[] = [
             waitForOfferRetest: "no",
         },
         vwapCorrection: { open: 0, volumeSum: 0, tradingSum: 0 },
-        marketCapInMillions: Constants.marketCaps.RKT,
+        marketCapInMillions: Constants.marketCaps.CRWD,
         atr: {
-            average: 0.65,
+            average: 14.8,
             mutiplier: 1,
             minimumMultipler: 1,
             maxQuantity: -1,
         },
         keyLevels: { zones: [], otherLevels: [] },
-        fixedShares: [500, 1000, 2000, 3000, 5000],
+        fixedShares: [25, 50, 75, 100, 200],
         defaultConfigs: stock1Configs,
         tradebooksConfig: {
             level_open_vwap: {
@@ -449,46 +448,45 @@ export const stocksTradingPlans: TradingPlans.TradingPlans[] = [
                 longVwapPushdownFail: { waitForClose: true },
             },
         },
-        corePlan: `use R6 15.95 as key level.
-        long above 15.95 when bids hold, target pm high 16.2, then after hour 16.36. if we breakout that, next target 17
-        below 15.95 short bids breakdown, target gap fill to 15.4. mid point is 15.67, so short is from 15.95 to 15.67`,
+        corePlan: `long above 256.73 and short below it. if we open too far above it, skip short due to stop too wide
+        long bids hold.`,
         short: {
             enabled: true,
-            entryAreas: [{ high: rktlevel, low: rktmidshort }],
+            entryAreas: [{ high: crwdlevel, low: crwdshort }],
             firstTargetToAdd: TradingPlans.PriceIndicator.Vwap,
             finalTargets: [
-                { text: "mid point", partialCount: 1, atr: 0, rrr: 0, level: rktmidshort },
-                { text: "gap fill", partialCount: 1, atr: 0, rrr: 0, level: 15.40 },
+                { text: "mid point", partialCount: 1, atr: 0, rrr: 0, level: crwdshort },
+                { text: "245", partialCount: 1, atr: 0, rrr: 0, level: 245 },
             ],
             gapAndCrapPlan: {
                 extendedGapUpInAtr: 1.6,
-                midpointCheck: rktmidshort,
+                midpointCheck: crwdshort,
                 coreCount: 0,
-                coreTarget: 15.4,
+                coreTarget: 245,
                 runnerCount: 0,
                 runnerTriggerCondition: "below vwap",
                 planConfigs: stock1Configs,
-                resistance: { high: rktlevel, low: rktmidshort },
+                resistance: { high: crwdlevel, low: crwdshort },
             },
             levelMomentumPlan: createDefaultLevelMomentumPlan(stock1Configs),
         },
         long: {
             enabled: true,
-            entryAreas: [{ high: rktmidlong, low: rktlevel }],
+            entryAreas: [{ high: crwdmidlong, low: crwdlevel }],
             firstTargetToAdd: "-1",
             finalTargets: [
-                { text: "pm high", partialCount: 1, atr: 0, rrr: 0, level: 16.2 },
-                { text: "17", partialCount: 1, atr: 0, rrr: 0, level: 17 },
+                { text: "270-272", partialCount: 1, atr: 0, rrr: 0, level: 270 },
+                { text: "286", partialCount: 1, atr: 0, rrr: 0, level: 286 },
             ],
             gapAndGoPlan: {
-                midpointCheck: rktmidlong,
+                midpointCheck: crwdmidlong,
                 nearAboveConsolidationRange: "above R6",
                 coreCount: 0,
-                coreTarget: 16.39,
+                coreTarget: 272,
                 runnerCount: 0,
                 runnerTriggerCondition: "hold above pm high",
                 planConfigs: stock1Configs,
-                support: { high: rktmidlong, low: rktlevel },
+                support: { high: crwdmidlong, low: crwdlevel },
             },
             levelMomentumPlan: createDefaultLevelMomentumPlan(stock1Configs),
         },
