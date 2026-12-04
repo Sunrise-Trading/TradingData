@@ -32,7 +32,7 @@ const stock2Configs: TradingPlans.PlanConfigs = {
 };
 
 export const stockSelections: string[] = [
-    'MSTR', 'CRWD'
+    'TTD', 'ORCL'
 ];
 
 const nvdakeysupport = 150;
@@ -54,6 +54,16 @@ const crwdlevel = 256.73;
 const crwdshort = 250;
 const crwdmidlong = 284;
 
+const spivot = 29.29;
+const sgapfill = 27.66;
+const smidshort = 28.47;
+const smidlong = 30;
+
+const ttdlongstart = 16.42;
+const ttdshortstart = 17.37;
+const ttdmidshort = 16.9;
+
+const orcllevel = 100;
 export const stocksTradingPlans: TradingPlans.TradingPlans[] = [
     {
         symbol: 'NVDA',
@@ -577,6 +587,264 @@ export const stocksTradingPlans: TradingPlans.TradingPlans[] = [
                 planConfigs: stock1Configs,
                 support: { high: tslamidpoint, low: tslago },
             },
+            levelMomentumPlan: createDefaultLevelMomentumPlan(stock1Configs),
+        },
+    },
+    {
+        symbol: 'S',
+        strongHold: false,
+        bookmapPatternsToMonitor: [],
+        analysis: {
+            gap: { pdc: 26.58 },
+            usePremarketKeyLevel: 0,
+            watchAreas: [],
+            noTradeZones: [],
+            singleMomentumKeyLevel: [{ high: spivot, low: spivot }],
+            zoneNearEdge: { zoneIsFar: true, high: 0, low: 0 },
+            dualMomentumKeyLevels: [],
+            defaultRiskLevels: [],
+            waitForBidRetest: "no",
+            waitForOfferRetest: "no",
+        },
+        vwapCorrection: { open: 0, volumeSum: 0, tradingSum: 0 },
+        marketCapInMillions: Constants.marketCaps.S,
+        atr: {
+            average: 1.45,
+            mutiplier: 1,
+            minimumMultipler: 1,
+            maxQuantity: -1,
+        },
+        keyLevels: { zones: [], otherLevels: [] },
+        fixedShares: [250, 500, 1000,],
+        defaultConfigs: stock1Configs,
+        tradebooksConfig: {
+            level_open_vwap: {
+                shortVwapBounceFail: { waitForClose: true },
+            },
+            open_level_vwap: {
+                shortVwapBounceFail: { waitForClose: true },
+                longOpenDrive: {},
+            },
+            vwap_level_open: {
+                shortOpenDrive: {},
+                longVwapPushdownFail: { waitForClose: true },
+            },
+            vwap_open_level: {
+                longVwapPushdownFail: { waitForClose: true },
+            },
+        },
+        corePlan: ``,
+        short: {
+            enabled: false,
+            entryAreas: [{ high: spivot, low: smidshort }],
+            firstTargetToAdd: TradingPlans.PriceIndicator.Vwap,
+            finalTargets: [
+                { text: "gap fill", partialCount: 1, atr: 0, rrr: 0, level: sgapfill },
+                { text: "mid short", partialCount: 1, atr: 0, rrr: 0, level: smidshort },
+            ],
+            gapAndCrapPlan: {
+                extendedGapUpInAtr: 1.5,
+                midpointCheck: smidlong,
+                coreCount: 0,
+                coreTarget: sgapfill,
+                runnerCount: 0,
+                runnerTriggerCondition: "below vwap",
+                planConfigs: stock1Configs,
+                resistance: { high: spivot, low: smidshort },
+            },
+            levelMomentumPlan: createDefaultLevelMomentumPlan(stock1Configs),
+        },
+        long: {
+            enabled: true,
+            entryAreas: [{ high: smidlong, low: spivot }],
+            firstTargetToAdd: "-1",
+            finalTargets: [
+                { text: "mid long", partialCount: 1, atr: 0, rrr: 0, level: smidlong },
+                { text: "ath", partialCount: 1, atr: 0, rrr: 0, level: 30.76 },
+            ],
+            gapAndGoPlan: {
+                midpointCheck: smidlong,
+                nearAboveConsolidationRange: "gap level",
+                coreCount: 0,
+                coreTarget: 30.76,
+                runnerCount: 0,
+                runnerTriggerCondition: "hold above pm high",
+                planConfigs: stock1Configs,
+                support: { high: smidlong, low: spivot },
+            },
+            levelMomentumPlan: createDefaultLevelMomentumPlan(stock1Configs),
+        },
+    },
+    {
+        symbol: 'TTD',
+        strongHold: false,
+        bookmapPatternsToMonitor: [],
+        analysis: {
+            gap: { pdc: 15 },
+            usePremarketKeyLevel: 0,
+            watchAreas: [],
+            noTradeZones: [],
+            singleMomentumKeyLevel: [{ high: ttdlongstart, low: ttdlongstart }],
+            zoneNearEdge: { zoneIsFar: true, high: 0, low: 0 },
+            dualMomentumKeyLevels: [],
+            defaultRiskLevels: [],
+            waitForBidRetest: "no",
+            waitForOfferRetest: "no",
+        },
+        vwapCorrection: { open: 0, volumeSum: 0, tradingSum: 0 },
+        marketCapInMillions: Constants.marketCaps.TTD,
+        atr: {
+            average: 0.8,
+            mutiplier: 1,
+            minimumMultipler: 1,
+            maxQuantity: -1,
+        },
+        keyLevels: { zones: [], otherLevels: [] },
+        fixedShares: [500, 1000, 2000],
+        defaultConfigs: stock1Configs,
+        tradebooksConfig: {
+            level_open_vwap: {
+                shortVwapBounceFail: { waitForClose: true },
+            },
+            open_level_vwap: {
+                shortVwapBounceFail: { waitForClose: true },
+                longOpenDrive: {},
+            },
+            vwap_level_open: {
+                shortOpenDrive: {},
+                longVwapPushdownFail: { waitForClose: true },
+            },
+            vwap_open_level: {
+                longVwapPushdownFail: { waitForClose: true },
+            },
+        },
+        corePlan: `long above 16.42, better to wait for a dip to retest this level.
+        short if rejected from 17.39. of short the breakdown of 16.42`,
+        short: {
+            enabled: true,
+            entryAreas: [{ high: ttdshortstart, low: ttdmidshort }, { high: ttdlongstart, low: 10 }],
+            firstTargetToAdd: TradingPlans.PriceIndicator.Vwap,
+            finalTargets: [
+                { text: "407", partialCount: 1, atr: 0, rrr: 0, level: 407 },
+                { text: "400", partialCount: 1, atr: 0, rrr: 0, level: 400 },
+            ],
+            gapAndCrapPlan: {
+                extendedGapUpInAtr: 2.6,
+                midpointCheck: ttdmidshort,
+                coreCount: 0,
+                coreTarget: ttdlongstart,
+                runnerCount: 0,
+                runnerTriggerCondition: "below vwap",
+                planConfigs: stock1Configs,
+                resistance: { high: ttdlongstart, low: ttdmidshort },
+            },
+            levelMomentumPlan: createDefaultLevelMomentumPlan(stock1Configs),
+        },
+        long: {
+            enabled: true,
+            entryAreas: [{ high: 18, low: ttdlongstart }],
+            firstTargetToAdd: "-1",
+            finalTargets: [
+                { text: "19", partialCount: 1, atr: 0, rrr: 0, level: 19 },
+                { text: "gap fill", partialCount: 1, atr: 0, rrr: 0, level: ttdshortstart },
+            ],
+            gapAndGoPlan: {
+                midpointCheck: 18,
+                nearAboveConsolidationRange: "gap level",
+                coreCount: 0,
+                coreTarget: ttdshortstart,
+                runnerCount: 0,
+                runnerTriggerCondition: "hold above pm high",
+                planConfigs: stock1Configs,
+                support: { high: ttdmidshort, low: ttdlongstart },
+            },
+            levelMomentumPlan: createDefaultLevelMomentumPlan(stock1Configs),
+        },
+    },
+    {
+        symbol: 'ORCL',
+        strongHold: false,
+        bookmapPatternsToMonitor: [],
+        analysis: {
+            gap: { pdc: 107 },
+            usePremarketKeyLevel: 0,
+            watchAreas: [],
+            noTradeZones: [],
+            singleMomentumKeyLevel: [{ high: orcllevel, low: orcllevel }],
+            zoneNearEdge: { zoneIsFar: true, high: 0, low: 0 },
+            dualMomentumKeyLevels: [],
+            defaultRiskLevels: [],
+            waitForBidRetest: "no",
+            waitForOfferRetest: "no",
+        },
+        vwapCorrection: { open: 0, volumeSum: 0, tradingSum: 0 },
+        marketCapInMillions: Constants.marketCaps.ORCL,
+        atr: {
+            average: 7.34,
+            mutiplier: 1,
+            minimumMultipler: 1,
+            maxQuantity: -1,
+        },
+        keyLevels: { zones: [], otherLevels: [] },
+        fixedShares: [25, 50, 100, 200, 300],
+        defaultConfigs: stock1Configs,
+        tradebooksConfig: {
+            level_open_vwap: {
+                shortVwapBounceFail: { waitForClose: true },
+            },
+            open_level_vwap: {
+                shortVwapBounceFail: { waitForClose: true },
+                longOpenDrive: {},
+            },
+            vwap_level_open: {
+                shortOpenDrive: {},
+                longVwapPushdownFail: { waitForClose: true },
+            },
+            vwap_open_level: {
+                longVwapPushdownFail: { waitForClose: true },
+            },
+        },
+        corePlan: `long above 16.42, better to wait for a dip to retest this level.
+        short if rejected from 17.39. of short the breakdown of 16.42`,
+        short: {
+            enabled: true,
+            entryAreas: [{ high: orcllevel, low: 50 },],
+            firstTargetToAdd: TradingPlans.PriceIndicator.Vwap,
+            finalTargets: [
+                { text: "99", partialCount: 1, atr: 0, rrr: 0, level: 99 },
+                { text: "95", partialCount: 1, atr: 0, rrr: 0, level: 95 },
+            ],
+            gapDownAndGoDownPlan: {
+                buyersTrappedBelowThisLevel: orcllevel,
+                midpointCheck: 50,
+                coreCount: 0,
+                coreTarget: 95,
+                runnerCount: 0,
+                runnerTriggerCondition: "below vwap",
+                planConfigs: stock1Configs,
+                resistance: { high: orcllevel, low: 50 },
+            },
+            levelMomentumPlan: createDefaultLevelMomentumPlan(stock1Configs),
+        },
+        long: {
+            enabled: false,
+            entryAreas: [{ high: 18, low: ttdlongstart }],
+            firstTargetToAdd: "-1",
+            finalTargets: [
+                { text: "19", partialCount: 1, atr: 0, rrr: 0, level: 19 },
+                { text: "gap fill", partialCount: 1, atr: 0, rrr: 0, level: ttdshortstart },
+            ],
+            /*
+            gapAndGoPlan: {
+                midpointCheck: 18,
+                nearAboveConsolidationRange: "gap level",
+                coreCount: 0,
+                coreTarget: ttdshortstart,
+                runnerCount: 0,
+                runnerTriggerCondition: "hold above pm high",
+                planConfigs: stock1Configs,
+                support: { high: ttdmidshort, low: ttdlongstart },
+            },*/
             levelMomentumPlan: createDefaultLevelMomentumPlan(stock1Configs),
         },
     },

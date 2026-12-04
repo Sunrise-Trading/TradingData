@@ -31,6 +31,7 @@ export const marketCaps = {
     APLD: 15000,
     ADBE: 205000,
     AZN: 265000,
+    S: 10000,
     AFRM: 21000,
     AMZN: 1956000,
     BA: 107000,
