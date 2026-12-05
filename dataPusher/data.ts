@@ -35,7 +35,6 @@ export const stockSelections: string[] = [
     'TTD', 'ORCL'
 ];
 
-const nvdakeysupport = 150;
 
 const antlevel = 83;
 const amdswingsupport = 475;
@@ -72,7 +71,6 @@ export const stocksTradingPlans: TradingPlans.TradingPlans[] = [
         analysis: {
             gap: { pdc: 160 },
             watchAreas: [],
-            singleMomentumKeyLevel: [{ high: nvdakeysupport, low: nvdakeysupport }],
             waitForBidRetest: "no",
             waitForOfferRetest: "no",
         },
@@ -134,7 +132,6 @@ export const stocksTradingPlans: TradingPlans.TradingPlans[] = [
         analysis: {
             gap: { pdc: 585 },
             watchAreas: [],
-            singleMomentumKeyLevel: [{ high: amdswingsupport, low: amdswingsupport }],
             waitForBidRetest: "no",
             waitForOfferRetest: "no",
         },
@@ -195,7 +192,6 @@ export const stocksTradingPlans: TradingPlans.TradingPlans[] = [
         analysis: {
             gap: { pdc: 82.7 },
             watchAreas: [],
-            singleMomentumKeyLevel: [{ high: antlevel, low: antlevel }],
             waitForBidRetest: "no",
             waitForOfferRetest: "no",
         },
@@ -259,7 +255,6 @@ export const stocksTradingPlans: TradingPlans.TradingPlans[] = [
         analysis: {
             gap: { pdc: 83 },
             watchAreas: [],
-            singleMomentumKeyLevel: [{ high: mstrlevel, low: mstrlevel }],
             waitForBidRetest: "no",
             waitForOfferRetest: "no",
         },
@@ -318,7 +313,6 @@ export const stocksTradingPlans: TradingPlans.TradingPlans[] = [
         analysis: {
             gap: { pdc: 239 },
             watchAreas: [],
-            singleMomentumKeyLevel: [{ high: crwdlevel, low: crwdlevel }],
             waitForBidRetest: "no",
             waitForOfferRetest: "no",
         },
@@ -378,7 +372,6 @@ export const stocksTradingPlans: TradingPlans.TradingPlans[] = [
         analysis: {
             gap: { pdc: 400 },
             watchAreas: [],
-            singleMomentumKeyLevel: [{ high: tslago, low: tslago }],
             waitForBidRetest: "no",
             waitForOfferRetest: "no",
         },
@@ -441,7 +434,6 @@ export const stocksTradingPlans: TradingPlans.TradingPlans[] = [
         analysis: {
             gap: { pdc: 26.58 },
             watchAreas: [],
-            singleMomentumKeyLevel: [{ high: spivot, low: spivot }],
             waitForBidRetest: "no",
             waitForOfferRetest: "no",
         },
@@ -500,7 +492,6 @@ export const stocksTradingPlans: TradingPlans.TradingPlans[] = [
         analysis: {
             gap: { pdc: 15 },
             watchAreas: [],
-            singleMomentumKeyLevel: [{ high: ttdlongstart, low: ttdlongstart }],
             waitForBidRetest: "no",
             waitForOfferRetest: "no",
         },
@@ -560,7 +551,6 @@ export const stocksTradingPlans: TradingPlans.TradingPlans[] = [
         analysis: {
             gap: { pdc: 107 },
             watchAreas: [],
-            singleMomentumKeyLevel: [{ high: orcllevel, low: orcllevel }],
             waitForBidRetest: "no",
             waitForOfferRetest: "no",
         },

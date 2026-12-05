@@ -35,8 +35,6 @@ export const stockSelections: string[] = [
     'stock1',
     'stock2',
 ];
-const stock1Level = 1;
-const stock2Level = 1;
 
 export const stocksTradingPlans: TradingPlans.TradingPlans[] = [
     {
@@ -46,7 +44,6 @@ export const stocksTradingPlans: TradingPlans.TradingPlans[] = [
         analysis: {
             gap: { pdc: 0 },
             watchAreas: [],
-            singleMomentumKeyLevel: [{ high: stock1Level, low: stock1Level }],
             waitForBidRetest: "warning",
             waitForOfferRetest: "warning",
         },
@@ -87,7 +84,6 @@ export const stocksTradingPlans: TradingPlans.TradingPlans[] = [
         analysis: {
             gap: { pdc: 0 },
             watchAreas: [],
-            singleMomentumKeyLevel: [{ high: stock2Level, low: stock2Level }],
             waitForBidRetest: "warning",
             waitForOfferRetest: "warning",
         },

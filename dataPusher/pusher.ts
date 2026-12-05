@@ -40,17 +40,6 @@ const planData = {
     stockSelections: stockSelections,
 }
 
-for (let i = 0; i < planData.plans.length; i++) {
-    let p = planData.plans[i];
-    let symbol = planData.plans[i].symbol;
-
-    let a = p.analysis;
-    let keyLevels = p.analysis.singleMomentumKeyLevel;
-    let keyLevel = keyLevels[0];
-    if (keyLevel.high > 0) {
-
-    }
-}
 push(planData, `configData/tradingPlan`, expiredAt);
 push(planData, `configDataSnapshot/${timeStr}`, expiredAt);
 push({ stockSelections: stockSelections }, `stockSelections/${timeStr}`, shortExpiredAt);
