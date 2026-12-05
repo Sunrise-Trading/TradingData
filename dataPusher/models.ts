@@ -33,7 +33,6 @@ export interface TradingPlans {
     marketCapInMillions: number,
     fixedQuantity?: number,
     keyLevels: keyLevels,
-    defaultConfigs: PlanConfigs,
     rangeBoundReversalPlan?: RangeBoundReversalPlan,
     long: SingleDirectionPlans,
     short: SingleDirectionPlans,
@@ -110,7 +109,6 @@ export interface keyLevels {
 export interface BasePlan {
     /** Halfway to the nearest target edge. Below is late for shorts; above is late for longs. */
     midpointCheck: number,
-    planConfigs: PlanConfigs,
     timeframe?: number,
     entryMethod?: string,
     coreTarget: number,
@@ -125,9 +123,6 @@ export interface ShortMomentumPlan extends BasePlan {
 }
 export interface RangeBoundReversalPlan extends BasePlan {
     previousConsolidationArea: LevelArea,
-}
-export interface PlanConfigs {
-    sizingCount?: number,
 }
 export interface LevelMomentumPlan extends BasePlan {
 }

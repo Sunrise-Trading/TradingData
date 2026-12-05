@@ -15,19 +15,9 @@ const defaultCorePlan = {
     runnerCount: 5,
     runnerTriggerCondition: "",
 };
-const createDefaultLevelMomentumPlan = (
-    planConfigs: TradingPlans.PlanConfigs,
-): TradingPlans.LevelMomentumPlan => ({
-    planConfigs,
+const createDefaultLevelMomentumPlan = (): TradingPlans.LevelMomentumPlan => ({
     ...defaultCorePlan,
 });
-
-const stock1Configs: TradingPlans.PlanConfigs = {
-    sizingCount: 10,
-};
-const stock2Configs: TradingPlans.PlanConfigs = {
-    sizingCount: 10,
-};
 
 export const stockSelections: string[] = [
     'stock1',
@@ -51,7 +41,6 @@ export const stocksTradingPlans: TradingPlans.TradingPlans[] = [
         },
         keyLevels: { zones: [] },
         fixedShares: [50, 100],
-        defaultConfigs: stock1Configs,
         corePlan: "",
         short: {
             enabled: true,
@@ -61,7 +50,7 @@ export const stocksTradingPlans: TradingPlans.TradingPlans[] = [
                 { text: "", partialCount: 5, atr: 0, rrr: 0, level: 0 },
                 { text: "", partialCount: 5, atr: 0, rrr: 0, level: 0 },
             ],
-            levelMomentumPlan: createDefaultLevelMomentumPlan(stock1Configs),
+            levelMomentumPlan: createDefaultLevelMomentumPlan(),
         },
         long: {
             enabled: true,
@@ -71,7 +60,7 @@ export const stocksTradingPlans: TradingPlans.TradingPlans[] = [
                 { text: "", partialCount: 5, atr: 0, rrr: 0, level: 0 },
                 { text: "", partialCount: 5, atr: 0, rrr: 0, level: 0 },
             ],
-            levelMomentumPlan: createDefaultLevelMomentumPlan(stock1Configs),
+            levelMomentumPlan: createDefaultLevelMomentumPlan(),
         },
     },
     {
@@ -90,7 +79,6 @@ export const stocksTradingPlans: TradingPlans.TradingPlans[] = [
         },
         keyLevels: { zones: [] },
         fixedShares: [50, 100],
-        defaultConfigs: stock2Configs,
         corePlan: "",
         short: {
             enabled: true,
@@ -100,7 +88,7 @@ export const stocksTradingPlans: TradingPlans.TradingPlans[] = [
                 { text: "", partialCount: 5, atr: 0, rrr: 0, level: 0 },
                 { text: "", partialCount: 5, atr: 0, rrr: 0, level: 0 },
             ],
-            levelMomentumPlan: createDefaultLevelMomentumPlan(stock2Configs),
+            levelMomentumPlan: createDefaultLevelMomentumPlan(),
         },
         long: {
             enabled: true,
@@ -110,7 +98,7 @@ export const stocksTradingPlans: TradingPlans.TradingPlans[] = [
                 { text: "", partialCount: 5, atr: 0, rrr: 0, level: 0 },
                 { text: "", partialCount: 5, atr: 0, rrr: 0, level: 0 },
             ],
-            levelMomentumPlan: createDefaultLevelMomentumPlan(stock2Configs),
+            levelMomentumPlan: createDefaultLevelMomentumPlan(),
         },
     },
 ];
