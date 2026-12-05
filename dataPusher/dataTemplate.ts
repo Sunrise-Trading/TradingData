@@ -63,22 +63,6 @@ export const stocksTradingPlans: TradingPlans.TradingPlans[] = [
         keyLevels: { zones: [] },
         fixedShares: [50, 100],
         defaultConfigs: stock1Configs,
-        tradebooksConfig: {
-            level_open_vwap: {
-                shortVwapBounceFail: { waitForClose: true },
-            },
-            open_level_vwap: {
-                shortVwapBounceFail: { waitForClose: true },
-                longOpenDrive: {},
-            },
-            vwap_level_open: {
-                shortOpenDrive: {},
-                longVwapPushdownFail: { waitForClose: true },
-            },
-            vwap_open_level: {
-                longVwapPushdownFail: { waitForClose: true },
-            },
-        },
         corePlan: "",
         short: {
             enabled: true,
@@ -125,22 +109,6 @@ export const stocksTradingPlans: TradingPlans.TradingPlans[] = [
         keyLevels: { zones: [] },
         fixedShares: [50, 100],
         defaultConfigs: stock2Configs,
-        tradebooksConfig: {
-            level_open_vwap: {
-                shortVwapBounceFail: { waitForClose: true },
-            },
-            open_level_vwap: {
-                shortVwapBounceFail: { waitForClose: true },
-                longOpenDrive: {},
-            },
-            vwap_level_open: {
-                shortOpenDrive: {},
-                longVwapPushdownFail: { waitForClose: true },
-            },
-            vwap_open_level: {
-                longVwapPushdownFail: { waitForClose: true },
-            },
-        },
         corePlan: "",
         short: {
             enabled: true,

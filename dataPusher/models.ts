@@ -50,7 +50,6 @@ export interface TradingPlans {
     fixedQuantity?: number,
     keyLevels: keyLevels,
     defaultConfigs: PlanConfigs,
-    tradebooksConfig: TradebooksConfig,
     rangeBoundReversalPlan?: RangeBoundReversalPlan,
     long: SingleDirectionPlans,
     short: SingleDirectionPlans,
@@ -59,32 +58,6 @@ export interface TradingPlans {
     fixedShares: number[],
     strongHold: boolean,
 };
-export interface TradebookCommonConfig {
-    enabled?: number,
-}
-export interface VwapBounceFailConfig extends TradebookCommonConfig {
-    waitForClose: boolean,
-}
-export interface TradebooksConfig {
-    level_open_vwap: LevelOpenVwapConfig,
-    open_level_vwap: OpenLevelVwapConfig,
-    vwap_level_open: VwapLevelOpenConfig,
-    vwap_open_level: VwapOpenLevelConfig,
-}
-export interface VwapLevelOpenConfig {
-    shortOpenDrive: TradebookCommonConfig,
-    longVwapPushdownFail: VwapBounceFailConfig,
-}
-export interface VwapOpenLevelConfig {
-    longVwapPushdownFail: VwapBounceFailConfig,
-}
-export interface LevelOpenVwapConfig {
-    shortVwapBounceFail: VwapBounceFailConfig,
-}
-export interface OpenLevelVwapConfig {
-    shortVwapBounceFail: VwapBounceFailConfig,
-    longOpenDrive: TradebookCommonConfig,
-}
 export interface AverageTrueRange {
     average: number,
 }
