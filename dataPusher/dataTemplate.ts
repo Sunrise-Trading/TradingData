@@ -46,7 +46,6 @@ export const stocksTradingPlans: TradingPlans.TradingPlans[] = [
         analysis: {
             gap: { pdc: 0 },
             watchAreas: [],
-            noTradeZones: [],
             singleMomentumKeyLevel: [{ high: stock1Level, low: stock1Level }],
             waitForBidRetest: "warning",
             waitForOfferRetest: "warning",
@@ -88,7 +87,6 @@ export const stocksTradingPlans: TradingPlans.TradingPlans[] = [
         analysis: {
             gap: { pdc: 0 },
             watchAreas: [],
-            noTradeZones: [],
             singleMomentumKeyLevel: [{ high: stock2Level, low: stock2Level }],
             waitForBidRetest: "warning",
             waitForOfferRetest: "warning",
