@@ -59,9 +59,6 @@ export const stocksTradingPlans: TradingPlans.TradingPlans[] = [
         marketCapInMillions: 0,
         atr: {
             average: 0,
-            mutiplier: 0,
-            minimumMultipler: 0,
-            maxQuantity: -1,
         },
         keyLevels: { zones: [] },
         fixedShares: [50, 100],
@@ -124,9 +121,6 @@ export const stocksTradingPlans: TradingPlans.TradingPlans[] = [
         marketCapInMillions: 0,
         atr: {
             average: 0,
-            mutiplier: 0,
-            minimumMultipler: 0,
-            maxQuantity: -1,
         },
         keyLevels: { zones: [] },
         fixedShares: [50, 100],

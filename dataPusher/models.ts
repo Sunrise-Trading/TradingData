@@ -87,9 +87,6 @@ export interface OpenLevelVwapConfig {
 }
 export interface AverageTrueRange {
     average: number,
-    mutiplier: number,
-    minimumMultipler: number,
-    maxQuantity: number,
 }
 export interface VwapCorrection {
     volumeSum: number,

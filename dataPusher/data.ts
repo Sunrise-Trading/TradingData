@@ -85,9 +85,6 @@ export const stocksTradingPlans: TradingPlans.TradingPlans[] = [
         marketCapInMillions: Constants.marketCaps.NVDA,
         atr: {
             average: 8.7,
-            mutiplier: 1,
-            minimumMultipler: 1,
-            maxQuantity: -1,
         },
         keyLevels: { zones: [] },
         fixedShares: [50, 100, 200, 300, 400],
@@ -173,9 +170,6 @@ export const stocksTradingPlans: TradingPlans.TradingPlans[] = [
         marketCapInMillions: Constants.marketCaps.AMD,
         atr: {
             average: 43,
-            mutiplier: 1,
-            minimumMultipler: 1,
-            maxQuantity: -1,
         },
         keyLevels: { zones: [], otherLevels: [] },
         fixedShares: [25, 50, 75, 100],
@@ -260,9 +254,6 @@ export const stocksTradingPlans: TradingPlans.TradingPlans[] = [
         marketCapInMillions: Constants.marketCaps.ANT,
         atr: {
             average: 10,
-            mutiplier: 1,
-            minimumMultipler: 1,
-            maxQuantity: -1,
         },
         keyLevels: { zones: [], otherLevels: [] },
         fixedShares: [100, 200, 300, 400, 500],
@@ -350,9 +341,6 @@ export const stocksTradingPlans: TradingPlans.TradingPlans[] = [
         marketCapInMillions: Constants.marketCaps.MSTR,
         atr: {
             average: 8,
-            mutiplier: 1,
-            minimumMultipler: 1,
-            maxQuantity: -1,
         },
         keyLevels: { zones: [], otherLevels: [] },
         fixedShares: [50, 100, 200, 300, 400],
@@ -435,9 +423,6 @@ export const stocksTradingPlans: TradingPlans.TradingPlans[] = [
         marketCapInMillions: Constants.marketCaps.CRWD,
         atr: {
             average: 14.8,
-            mutiplier: 1,
-            minimumMultipler: 1,
-            maxQuantity: -1,
         },
         keyLevels: { zones: [], otherLevels: [] },
         fixedShares: [25, 50, 75, 100, 200],
@@ -521,9 +506,6 @@ export const stocksTradingPlans: TradingPlans.TradingPlans[] = [
         marketCapInMillions: Constants.marketCaps.TSLA,
         atr: {
             average: 20,
-            mutiplier: 1,
-            minimumMultipler: 1,
-            maxQuantity: -1,
         },
         keyLevels: { zones: [], otherLevels: [] },
         fixedShares: [25, 50, 100, 150, 200, 300, 400],
@@ -610,9 +592,6 @@ export const stocksTradingPlans: TradingPlans.TradingPlans[] = [
         marketCapInMillions: Constants.marketCaps.S,
         atr: {
             average: 1.45,
-            mutiplier: 1,
-            minimumMultipler: 1,
-            maxQuantity: -1,
         },
         keyLevels: { zones: [], otherLevels: [] },
         fixedShares: [250, 500, 1000,],
@@ -695,9 +674,6 @@ export const stocksTradingPlans: TradingPlans.TradingPlans[] = [
         marketCapInMillions: Constants.marketCaps.TTD,
         atr: {
             average: 0.8,
-            mutiplier: 1,
-            minimumMultipler: 1,
-            maxQuantity: -1,
         },
         keyLevels: { zones: [], otherLevels: [] },
         fixedShares: [500, 1000, 2000],
@@ -781,9 +757,6 @@ export const stocksTradingPlans: TradingPlans.TradingPlans[] = [
         marketCapInMillions: Constants.marketCaps.ORCL,
         atr: {
             average: 7.34,
-            mutiplier: 1,
-            minimumMultipler: 1,
-            maxQuantity: -1,
         },
         keyLevels: { zones: [], otherLevels: [] },
         fixedShares: [25, 50, 100, 200, 300],
