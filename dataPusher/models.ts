@@ -128,7 +128,6 @@ export interface RangeBoundReversalPlan extends BasePlan {
 }
 export interface PlanConfigs {
     sizingCount?: number,
-    requireReversal: boolean,
 }
 export interface LevelMomentumPlan extends BasePlan {
 }

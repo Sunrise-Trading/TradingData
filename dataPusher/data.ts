@@ -23,11 +23,9 @@ const createDefaultLevelMomentumPlan = (
 });
 
 const stock1Configs: TradingPlans.PlanConfigs = {
-    requireReversal: true,
     sizingCount: 10,
 };
 const stock2Configs: TradingPlans.PlanConfigs = {
-    requireReversal: true,
     sizingCount: 10,
 };
 
