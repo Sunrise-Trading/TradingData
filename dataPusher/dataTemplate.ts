@@ -43,7 +43,6 @@ export const stocksTradingPlans: TradingPlans.TradingPlans[] = [
         bookmapPatternsToMonitor: [],
         analysis: {
             gap: { pdc: 0 },
-            watchAreas: [],
             waitForBidRetest: "warning",
             waitForOfferRetest: "warning",
         },
@@ -83,7 +82,6 @@ export const stocksTradingPlans: TradingPlans.TradingPlans[] = [
         bookmapPatternsToMonitor: [],
         analysis: {
             gap: { pdc: 0 },
-            watchAreas: [],
             waitForBidRetest: "warning",
             waitForOfferRetest: "warning",
         },

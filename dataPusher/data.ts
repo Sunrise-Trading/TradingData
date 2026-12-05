@@ -70,7 +70,6 @@ export const stocksTradingPlans: TradingPlans.TradingPlans[] = [
         bookmapPatternsToMonitor: [],
         analysis: {
             gap: { pdc: 160 },
-            watchAreas: [],
             waitForBidRetest: "no",
             waitForOfferRetest: "no",
         },
@@ -131,7 +130,6 @@ export const stocksTradingPlans: TradingPlans.TradingPlans[] = [
         bookmapPatternsToMonitor: [],
         analysis: {
             gap: { pdc: 585 },
-            watchAreas: [],
             waitForBidRetest: "no",
             waitForOfferRetest: "no",
         },
@@ -191,7 +189,6 @@ export const stocksTradingPlans: TradingPlans.TradingPlans[] = [
         bookmapPatternsToMonitor: [],
         analysis: {
             gap: { pdc: 82.7 },
-            watchAreas: [],
             waitForBidRetest: "no",
             waitForOfferRetest: "no",
         },
@@ -254,7 +251,6 @@ export const stocksTradingPlans: TradingPlans.TradingPlans[] = [
         bookmapPatternsToMonitor: [],
         analysis: {
             gap: { pdc: 83 },
-            watchAreas: [],
             waitForBidRetest: "no",
             waitForOfferRetest: "no",
         },
@@ -312,7 +308,6 @@ export const stocksTradingPlans: TradingPlans.TradingPlans[] = [
         bookmapPatternsToMonitor: [],
         analysis: {
             gap: { pdc: 239 },
-            watchAreas: [],
             waitForBidRetest: "no",
             waitForOfferRetest: "no",
         },
@@ -371,7 +366,6 @@ export const stocksTradingPlans: TradingPlans.TradingPlans[] = [
         bookmapPatternsToMonitor: [],
         analysis: {
             gap: { pdc: 400 },
-            watchAreas: [],
             waitForBidRetest: "no",
             waitForOfferRetest: "no",
         },
@@ -433,7 +427,6 @@ export const stocksTradingPlans: TradingPlans.TradingPlans[] = [
         bookmapPatternsToMonitor: [],
         analysis: {
             gap: { pdc: 26.58 },
-            watchAreas: [],
             waitForBidRetest: "no",
             waitForOfferRetest: "no",
         },
@@ -491,7 +484,6 @@ export const stocksTradingPlans: TradingPlans.TradingPlans[] = [
         bookmapPatternsToMonitor: [],
         analysis: {
             gap: { pdc: 15 },
-            watchAreas: [],
             waitForBidRetest: "no",
             waitForOfferRetest: "no",
         },
@@ -550,7 +542,6 @@ export const stocksTradingPlans: TradingPlans.TradingPlans[] = [
         bookmapPatternsToMonitor: [],
         analysis: {
             gap: { pdc: 107 },
-            watchAreas: [],
             waitForBidRetest: "no",
             waitForOfferRetest: "no",
         },
