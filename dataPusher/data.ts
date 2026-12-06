@@ -75,7 +75,6 @@ export const stocksTradingPlans: TradingPlans.TradingPlans[] = [
         short: {
             enabled: true,
             entryAreas: [{ high: 170, low: 120 }],
-            firstTargetToAdd: TradingPlans.PriceIndicator.PremarketLow,
             finalTargets: [
                 { text: "143.73", partialCount: 1, atr: 0, rrr: 0, level: 143.73 },
                 { text: "130", partialCount: 1, atr: 0, rrr: 0, level: 130 },
@@ -93,7 +92,6 @@ export const stocksTradingPlans: TradingPlans.TradingPlans[] = [
         long: {
             enabled: true,
             entryAreas: [{ high: 200, low: 125 }],
-            firstTargetToAdd: "-1",
             finalTargets: [
                 { text: "160", partialCount: 1, atr: 0, rrr: 0, level: 160 },
                 { text: "155", partialCount: 1, atr: 0, rrr: 0, level: 155 },
@@ -131,7 +129,6 @@ export const stocksTradingPlans: TradingPlans.TradingPlans[] = [
         short: {
             enabled: true,
             entryAreas: [],
-            firstTargetToAdd: TradingPlans.PriceIndicator.PremarketLow,
             finalTargets: [
                 { text: "pm low", partialCount: 1, atr: 0, rrr: 0, level: amdpmlow },
                 { text: "final", partialCount: 1, atr: 0, rrr: 0, level: amdfinaltarget },
@@ -149,7 +146,6 @@ export const stocksTradingPlans: TradingPlans.TradingPlans[] = [
         long: {
             enabled: false,
             entryAreas: [],
-            firstTargetToAdd: "-1",
             finalTargets: [
                 { text: "yesterday high", partialCount: 1, atr: 0, rrr: 0, level: amdyhigh },
                 { text: "500", partialCount: 1, atr: 0, rrr: 0, level: 500 },
@@ -188,7 +184,6 @@ export const stocksTradingPlans: TradingPlans.TradingPlans[] = [
         short: {
             enabled: false,
             entryAreas: [],
-            firstTargetToAdd: "-1",
             finalTargets: [
                 { text: "pm low", partialCount: 1, atr: 0, rrr: 0, level: 81.5 },
                 { text: "75", partialCount: 1, atr: 0, rrr: 0, level: 75 },
@@ -207,7 +202,6 @@ export const stocksTradingPlans: TradingPlans.TradingPlans[] = [
         long: {
             enabled: true,
             entryAreas: [],
-            firstTargetToAdd: "-1",
             finalTargets: [
                 { text: "90", partialCount: 1, atr: 0, rrr: 0, level: 90 },
                 { text: "86", partialCount: 1, atr: 0, rrr: 0, level: 86 },
@@ -244,7 +238,6 @@ export const stocksTradingPlans: TradingPlans.TradingPlans[] = [
         short: {
             enabled: true,
             entryAreas: [{ high: mstrlevel, low: mstrmidshort }],
-            firstTargetToAdd: TradingPlans.PriceIndicator.Vwap,
             finalTargets: [
                 { text: "65", partialCount: 1, atr: 0, rrr: 0, level: 65 },
                 { text: "60", partialCount: 1, atr: 0, rrr: 0, level: 60 },
@@ -262,7 +255,6 @@ export const stocksTradingPlans: TradingPlans.TradingPlans[] = [
         long: {
             enabled: true,
             entryAreas: [{ high: mstrmidlong, low: mstrlevel }],
-            firstTargetToAdd: "-1",
             finalTargets: [
                 { text: "74", partialCount: 1, atr: 0, rrr: 0, level: 74 },
                 { text: "76", partialCount: 1, atr: 0, rrr: 0, level: 76 },
@@ -299,7 +291,6 @@ export const stocksTradingPlans: TradingPlans.TradingPlans[] = [
         short: {
             enabled: true,
             entryAreas: [{ high: crwdlevel, low: crwdshort }],
-            firstTargetToAdd: TradingPlans.PriceIndicator.Vwap,
             finalTargets: [
                 { text: "mid point", partialCount: 1, atr: 0, rrr: 0, level: crwdshort },
                 { text: "245", partialCount: 1, atr: 0, rrr: 0, level: 245 },
@@ -317,7 +308,6 @@ export const stocksTradingPlans: TradingPlans.TradingPlans[] = [
         long: {
             enabled: true,
             entryAreas: [{ high: crwdmidlong, low: crwdlevel }],
-            firstTargetToAdd: "-1",
             finalTargets: [
                 { text: "270-272", partialCount: 1, atr: 0, rrr: 0, level: 270 },
                 { text: "286", partialCount: 1, atr: 0, rrr: 0, level: 286 },
@@ -356,7 +346,6 @@ export const stocksTradingPlans: TradingPlans.TradingPlans[] = [
         short: {
             enabled: false,
             entryAreas: [],
-            firstTargetToAdd: TradingPlans.PriceIndicator.Vwap,
             finalTargets: [
                 { text: "407", partialCount: 1, atr: 0, rrr: 0, level: 407 },
                 { text: "400", partialCount: 1, atr: 0, rrr: 0, level: 400 },
@@ -375,7 +364,6 @@ export const stocksTradingPlans: TradingPlans.TradingPlans[] = [
         long: {
             enabled: true,
             entryAreas: [{ high: tslamidpoint, low: tslago }],
-            firstTargetToAdd: "-1",
             finalTargets: [
                 { text: "418", partialCount: 1, atr: 0, rrr: 0, level: 418 },
                 { text: "425", partialCount: 1, atr: 0, rrr: 0, level: 425 },
@@ -411,7 +399,6 @@ export const stocksTradingPlans: TradingPlans.TradingPlans[] = [
         short: {
             enabled: false,
             entryAreas: [{ high: spivot, low: smidshort }],
-            firstTargetToAdd: TradingPlans.PriceIndicator.Vwap,
             finalTargets: [
                 { text: "gap fill", partialCount: 1, atr: 0, rrr: 0, level: sgapfill },
                 { text: "mid short", partialCount: 1, atr: 0, rrr: 0, level: smidshort },
@@ -429,7 +416,6 @@ export const stocksTradingPlans: TradingPlans.TradingPlans[] = [
         long: {
             enabled: true,
             entryAreas: [{ high: smidlong, low: spivot }],
-            firstTargetToAdd: "-1",
             finalTargets: [
                 { text: "mid long", partialCount: 1, atr: 0, rrr: 0, level: smidlong },
                 { text: "ath", partialCount: 1, atr: 0, rrr: 0, level: 30.76 },
@@ -466,7 +452,6 @@ export const stocksTradingPlans: TradingPlans.TradingPlans[] = [
         short: {
             enabled: true,
             entryAreas: [{ high: ttdshortstart, low: ttdmidshort }, { high: ttdlongstart, low: 10 }],
-            firstTargetToAdd: TradingPlans.PriceIndicator.Vwap,
             finalTargets: [
                 { text: "407", partialCount: 1, atr: 0, rrr: 0, level: 407 },
                 { text: "400", partialCount: 1, atr: 0, rrr: 0, level: 400 },
@@ -484,7 +469,6 @@ export const stocksTradingPlans: TradingPlans.TradingPlans[] = [
         long: {
             enabled: true,
             entryAreas: [{ high: 18, low: ttdlongstart }],
-            firstTargetToAdd: "-1",
             finalTargets: [
                 { text: "19", partialCount: 1, atr: 0, rrr: 0, level: 19 },
                 { text: "gap fill", partialCount: 1, atr: 0, rrr: 0, level: ttdshortstart },
@@ -521,7 +505,6 @@ export const stocksTradingPlans: TradingPlans.TradingPlans[] = [
         short: {
             enabled: true,
             entryAreas: [{ high: orcllevel, low: 50 },],
-            firstTargetToAdd: TradingPlans.PriceIndicator.Vwap,
             finalTargets: [
                 { text: "99", partialCount: 1, atr: 0, rrr: 0, level: 99 },
                 { text: "95", partialCount: 1, atr: 0, rrr: 0, level: 95 },
@@ -539,7 +522,6 @@ export const stocksTradingPlans: TradingPlans.TradingPlans[] = [
         long: {
             enabled: false,
             entryAreas: [{ high: 18, low: ttdlongstart }],
-            firstTargetToAdd: "-1",
             finalTargets: [
                 { text: "19", partialCount: 1, atr: 0, rrr: 0, level: 19 },
                 { text: "gap fill", partialCount: 1, atr: 0, rrr: 0, level: ttdshortstart },

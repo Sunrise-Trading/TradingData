@@ -45,7 +45,6 @@ export const stocksTradingPlans: TradingPlans.TradingPlans[] = [
         short: {
             enabled: true,
             entryAreas: [],
-            firstTargetToAdd: "0",
             finalTargets: [
                 { text: "", partialCount: 5, atr: 0, rrr: 0, level: 0 },
                 { text: "", partialCount: 5, atr: 0, rrr: 0, level: 0 },
@@ -55,7 +54,6 @@ export const stocksTradingPlans: TradingPlans.TradingPlans[] = [
         long: {
             enabled: true,
             entryAreas: [],
-            firstTargetToAdd: "0",
             finalTargets: [
                 { text: "", partialCount: 5, atr: 0, rrr: 0, level: 0 },
                 { text: "", partialCount: 5, atr: 0, rrr: 0, level: 0 },
@@ -83,7 +81,6 @@ export const stocksTradingPlans: TradingPlans.TradingPlans[] = [
         short: {
             enabled: true,
             entryAreas: [],
-            firstTargetToAdd: "0",
             finalTargets: [
                 { text: "", partialCount: 5, atr: 0, rrr: 0, level: 0 },
                 { text: "", partialCount: 5, atr: 0, rrr: 0, level: 0 },
@@ -93,7 +90,6 @@ export const stocksTradingPlans: TradingPlans.TradingPlans[] = [
         long: {
             enabled: true,
             entryAreas: [],
-            firstTargetToAdd: "0",
             finalTargets: [
                 { text: "", partialCount: 5, atr: 0, rrr: 0, level: 0 },
                 { text: "", partialCount: 5, atr: 0, rrr: 0, level: 0 },

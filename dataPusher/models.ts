@@ -50,13 +50,6 @@ export interface VwapCorrection {
     open: number,
 }
 
-export enum PriceIndicator {
-    PremarketHigh = 'premarketHigh',
-    PremarketLow = 'premarketLow',
-    Vwap = 'vwap',
-}
-
-export type PriceReference = `${number}` | PriceIndicator;
 
 /** Inclusive manual entry interval. Use a very small/large bound for an open end. */
 export interface EntryArea {
@@ -73,7 +66,6 @@ export interface SingleDirectionPlans {
      * Bounds must be finite numbers; low <= high. No midpoint is calculated.
      */
     entryAreas: EntryArea[],
-    firstTargetToAdd: PriceReference,
     finalTargets: SingleExitTarget[],
     /* used strategies begin */
     levelMomentumPlan?: LevelMomentumPlan,
