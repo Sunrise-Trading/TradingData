@@ -10,10 +10,6 @@ export const tradingSettings: TradingPlans.TradingSettings = {
 
 const defaultCorePlan = {
     midpointCheck: 0,
-    coreTarget: 0,
-    coreCount: 5,
-    runnerCount: 5,
-    runnerTriggerCondition: "",
 };
 const createDefaultLevelMomentumPlan = (): TradingPlans.LevelMomentumPlan => ({
     ...defaultCorePlan,
@@ -82,10 +78,6 @@ export const stocksTradingPlans: TradingPlans.TradingPlans[] = [
             gapDownAndGoDownPlan: {
                 midpointCheck: 146.86,
                 buyersTrappedBelowThisLevel: 170,
-                coreTarget: 143.73,
-                coreCount: 0,
-                runnerCount: 0,
-                runnerTriggerCondition: "below pm low",
             },
             levelMomentumPlan: createDefaultLevelMomentumPlan(),
         },
@@ -99,10 +91,6 @@ export const stocksTradingPlans: TradingPlans.TradingPlans[] = [
             gapAndGoPlan: {
                 midpointCheck: 152,
                 nearPreviousKeyEventLevel: "150",
-                coreCount: 0,
-                coreTarget: 160,
-                runnerCount: 0,
-                runnerTriggerCondition: "hold above pm high",
             },
             levelMomentumPlan: createDefaultLevelMomentumPlan(),
         },
@@ -136,10 +124,6 @@ export const stocksTradingPlans: TradingPlans.TradingPlans[] = [
             gapDownAndGoDownPlan: {
                 buyersTrappedBelowThisLevel: amdswingsupport,
                 midpointCheck: 430,
-                coreCount: 0,
-                coreTarget: 188,
-                runnerCount: 0,
-                runnerTriggerCondition: "below vwap",
             },
             levelMomentumPlan: createDefaultLevelMomentumPlan(),
         },
@@ -153,10 +137,6 @@ export const stocksTradingPlans: TradingPlans.TradingPlans[] = [
             gapDownAndGoUpPlan: {
                 midpointCheck: 585,
                 nearAboveSupport: { high: 470, low: amdswingsupport },
-                coreCount: 0,
-                coreTarget: amdyhigh,
-                runnerCount: 0,
-                runnerTriggerCondition: "hold above pm high",
             },
             levelMomentumPlan: createDefaultLevelMomentumPlan(),
         },
@@ -192,10 +172,6 @@ export const stocksTradingPlans: TradingPlans.TradingPlans[] = [
             gapDownAndGoDownPlan: {
                 nearBelowConsolidationRange: { high: antlevel, low: 80 },
                 midpointCheck: 80,
-                coreCount: 0,
-                coreTarget: 75,
-                runnerCount: 0,
-                runnerTriggerCondition: "below vwap",
             },*/
             levelMomentumPlan: createDefaultLevelMomentumPlan(),
         },
@@ -209,10 +185,6 @@ export const stocksTradingPlans: TradingPlans.TradingPlans[] = [
             gapAndGoPlan: {
                 midpointCheck: 84.5,
                 nearPreviousKeyEventLevel: "ipo 83",
-                coreCount: 0,
-                coreTarget: 86,
-                runnerCount: 0,
-                runnerTriggerCondition: "hold 83",
             },
             levelMomentumPlan: createDefaultLevelMomentumPlan(),
         },
@@ -245,10 +217,6 @@ export const stocksTradingPlans: TradingPlans.TradingPlans[] = [
             gapDownAndGoDownPlan: {
                 buyersTrappedBelowThisLevel: mstrlevel,
                 midpointCheck: mstrmidshort,
-                coreCount: 0,
-                coreTarget: 65,
-                runnerCount: 0,
-                runnerTriggerCondition: "below vwap",
             },
             levelMomentumPlan: createDefaultLevelMomentumPlan(),
         },
@@ -262,10 +230,6 @@ export const stocksTradingPlans: TradingPlans.TradingPlans[] = [
             gapDownAndGoUpPlan: {
                 midpointCheck: mstrmidlong,
                 nearAboveSupport: { high: mstrmidlong, low: mstrlevel },
-                coreCount: 0,
-                coreTarget: 75,
-                runnerCount: 0,
-                runnerTriggerCondition: "hold above pm high",
             },
             levelMomentumPlan: createDefaultLevelMomentumPlan(),
         },
@@ -298,10 +262,6 @@ export const stocksTradingPlans: TradingPlans.TradingPlans[] = [
             gapAndCrapPlan: {
                 extendedGapUpInAtr: 1.6,
                 midpointCheck: crwdshort,
-                coreCount: 0,
-                coreTarget: 245,
-                runnerCount: 0,
-                runnerTriggerCondition: "below vwap",
             },
             levelMomentumPlan: createDefaultLevelMomentumPlan(),
         },
@@ -315,10 +275,6 @@ export const stocksTradingPlans: TradingPlans.TradingPlans[] = [
             gapAndGoPlan: {
                 midpointCheck: crwdmidlong,
                 nearAboveConsolidationRange: "above R6",
-                coreCount: 0,
-                coreTarget: 272,
-                runnerCount: 0,
-                runnerTriggerCondition: "hold above pm high",
             },
             levelMomentumPlan: createDefaultLevelMomentumPlan(),
         },
@@ -354,10 +310,6 @@ export const stocksTradingPlans: TradingPlans.TradingPlans[] = [
             gapAndCrapPlan: {
                 extendedGapUpInAtr: 0.6,
                 midpointCheck: 407,
-                coreCount: 0,
-                coreTarget: 400,
-                runnerCount: 0,
-                runnerTriggerCondition: "below vwap",
             },*/
             levelMomentumPlan: createDefaultLevelMomentumPlan(),
         },
@@ -371,10 +323,6 @@ export const stocksTradingPlans: TradingPlans.TradingPlans[] = [
             gapAndGoPlan: {
                 midpointCheck: tslamidpoint,
                 nearAboveConsolidationRange: "gap level",
-                coreCount: 0,
-                coreTarget: 430,
-                runnerCount: 0,
-                runnerTriggerCondition: "hold above pm high",
             },
             levelMomentumPlan: createDefaultLevelMomentumPlan(),
         },
@@ -406,10 +354,6 @@ export const stocksTradingPlans: TradingPlans.TradingPlans[] = [
             gapAndCrapPlan: {
                 extendedGapUpInAtr: 1.5,
                 midpointCheck: smidlong,
-                coreCount: 0,
-                coreTarget: sgapfill,
-                runnerCount: 0,
-                runnerTriggerCondition: "below vwap",
             },
             levelMomentumPlan: createDefaultLevelMomentumPlan(),
         },
@@ -423,10 +367,6 @@ export const stocksTradingPlans: TradingPlans.TradingPlans[] = [
             gapAndGoPlan: {
                 midpointCheck: smidlong,
                 nearAboveConsolidationRange: "gap level",
-                coreCount: 0,
-                coreTarget: 30.76,
-                runnerCount: 0,
-                runnerTriggerCondition: "hold above pm high",
             },
             levelMomentumPlan: createDefaultLevelMomentumPlan(),
         },
@@ -459,10 +399,6 @@ export const stocksTradingPlans: TradingPlans.TradingPlans[] = [
             gapAndCrapPlan: {
                 extendedGapUpInAtr: 2.6,
                 midpointCheck: ttdmidshort,
-                coreCount: 0,
-                coreTarget: ttdlongstart,
-                runnerCount: 0,
-                runnerTriggerCondition: "below vwap",
             },
             levelMomentumPlan: createDefaultLevelMomentumPlan(),
         },
@@ -476,10 +412,6 @@ export const stocksTradingPlans: TradingPlans.TradingPlans[] = [
             gapAndGoPlan: {
                 midpointCheck: 18,
                 nearAboveConsolidationRange: "gap level",
-                coreCount: 0,
-                coreTarget: ttdshortstart,
-                runnerCount: 0,
-                runnerTriggerCondition: "hold above pm high",
             },
             levelMomentumPlan: createDefaultLevelMomentumPlan(),
         },
@@ -512,10 +444,6 @@ export const stocksTradingPlans: TradingPlans.TradingPlans[] = [
             gapDownAndGoDownPlan: {
                 buyersTrappedBelowThisLevel: orcllevel,
                 midpointCheck: 50,
-                coreCount: 0,
-                coreTarget: 95,
-                runnerCount: 0,
-                runnerTriggerCondition: "below vwap",
             },
             levelMomentumPlan: createDefaultLevelMomentumPlan(),
         },
@@ -530,10 +458,6 @@ export const stocksTradingPlans: TradingPlans.TradingPlans[] = [
             gapAndGoPlan: {
                 midpointCheck: 18,
                 nearAboveConsolidationRange: "gap level",
-                coreCount: 0,
-                coreTarget: ttdshortstart,
-                runnerCount: 0,
-                runnerTriggerCondition: "hold above pm high",
             },*/
             levelMomentumPlan: createDefaultLevelMomentumPlan(),
         },

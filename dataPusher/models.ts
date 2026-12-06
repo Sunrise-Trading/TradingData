@@ -66,6 +66,7 @@ export interface SingleDirectionPlans {
      * Bounds must be finite numbers; low <= high. No midpoint is calculated.
      */
     entryAreas: EntryArea[],
+    /** Zero or more explicit price targets. The sum of partialCount may not exceed ten. */
     finalTargets: SingleExitTarget[],
     /* used strategies begin */
     levelMomentumPlan?: LevelMomentumPlan,
@@ -103,10 +104,6 @@ export interface BasePlan {
     midpointCheck: number,
     timeframe?: number,
     entryMethod?: string,
-    coreTarget: number,
-    coreCount: number,
-    runnerCount: number,
-    runnerTriggerCondition: string,
 };
 export interface LongMomentumPlan extends BasePlan {
 }

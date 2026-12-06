@@ -8,15 +8,11 @@ export const tradingSettings: TradingPlans.TradingSettings = {
     useSingleOrderForEntry: true,
 };
 
-const defaultCorePlan = {
+const defaultLevelMomentumPlan = {
     midpointCheck: 0,
-    coreTarget: 0,
-    coreCount: 5,
-    runnerCount: 5,
-    runnerTriggerCondition: "",
 };
 const createDefaultLevelMomentumPlan = (): TradingPlans.LevelMomentumPlan => ({
-    ...defaultCorePlan,
+    ...defaultLevelMomentumPlan,
 });
 
 export const stockSelections: string[] = [
@@ -45,19 +41,13 @@ export const stocksTradingPlans: TradingPlans.TradingPlans[] = [
         short: {
             enabled: true,
             entryAreas: [],
-            finalTargets: [
-                { text: "", partialCount: 5, atr: 0, rrr: 0, level: 0 },
-                { text: "", partialCount: 5, atr: 0, rrr: 0, level: 0 },
-            ],
+            finalTargets: [],
             levelMomentumPlan: createDefaultLevelMomentumPlan(),
         },
         long: {
             enabled: true,
             entryAreas: [],
-            finalTargets: [
-                { text: "", partialCount: 5, atr: 0, rrr: 0, level: 0 },
-                { text: "", partialCount: 5, atr: 0, rrr: 0, level: 0 },
-            ],
+            finalTargets: [],
             levelMomentumPlan: createDefaultLevelMomentumPlan(),
         },
     },
@@ -81,19 +71,13 @@ export const stocksTradingPlans: TradingPlans.TradingPlans[] = [
         short: {
             enabled: true,
             entryAreas: [],
-            finalTargets: [
-                { text: "", partialCount: 5, atr: 0, rrr: 0, level: 0 },
-                { text: "", partialCount: 5, atr: 0, rrr: 0, level: 0 },
-            ],
+            finalTargets: [],
             levelMomentumPlan: createDefaultLevelMomentumPlan(),
         },
         long: {
             enabled: true,
             entryAreas: [],
-            finalTargets: [
-                { text: "", partialCount: 5, atr: 0, rrr: 0, level: 0 },
-                { text: "", partialCount: 5, atr: 0, rrr: 0, level: 0 },
-            ],
+            finalTargets: [],
             levelMomentumPlan: createDefaultLevelMomentumPlan(),
         },
     },
