@@ -16,7 +16,7 @@ const createDefaultLevelMomentumPlan = (): TradingPlans.LevelMomentumPlan => ({
 });
 
 export const stockSelections: string[] = [
-    'TTD', 'ORCL'
+    'TSLA'
 ];
 
 
@@ -26,8 +26,8 @@ const amdyhigh = 594;
 const amd200ma = 430;
 const amdfinaltarget = 400;
 const amdpmlow = 451;
-const tslago = 414.23;
-const tslamidpoint = 423;
+const tslasupport = 357.64;
+const tslamidpoint = 370;
 
 const mstrlevel = 80;
 const mstrmidlong = 73.6;
@@ -284,45 +284,44 @@ export const stocksTradingPlans: TradingPlans.TradingPlans[] = [
         strongHold: false,
         bookmapPatternsToMonitor: [],
         analysis: {
-            gap: { pdc: 400 },
+            gap: { pdc: 410 },
             waitForBidRetest: "no",
             waitForOfferRetest: "no",
         },
         vwapCorrection: { open: 0, volumeSum: 0, tradingSum: 0 },
         marketCapInMillions: Constants.marketCaps.TSLA,
         atr: {
-            average: 20,
+            average: 18,
         },
         keyLevels: { zones: [], otherLevels: [] },
-        fixedShares: [25, 50, 100, 150, 200, 300, 400],
+        fixedShares: [25, 50, 100, 150, 200, 300],
         corePlan: `above 414.23, long only as gap and go, stop using a bid near under 414, slip short if stop out. 
         near below 414.23, short first bid breakdown as a scalp with tight stop. flip long if reclaim bids
         best setup is long/short near 414. otherwise, need a deeper pullback to 400 to set up for a slower long.
         update: TSLA is stronger than SPY during selloff, so long only.`,
         short: {
-            enabled: false,
-            entryAreas: [],
+            enabled: true,
+            entryAreas: [{ high: 382, low: 368 }],
             finalTargets: [
-                { text: "407", partialCount: 1, atr: 0, rrr: 0, level: 407 },
-                { text: "400", partialCount: 1, atr: 0, rrr: 0, level: 400 },
+                { text: "370", partialCount: 1, atr: 0, rrr: 0, level: 370 },
+                { text: "360", partialCount: 3, atr: 0, rrr: 0, level: 360 },
             ],
-            /*
-            gapAndCrapPlan: {
-                extendedGapUpInAtr: 0.6,
+            gapDownAndGoDownPlan: {
+                buyersTrappedBelowThisLevel: 380,
                 midpointCheck: 407,
-            },*/
+            },
             levelMomentumPlan: createDefaultLevelMomentumPlan(),
         },
         long: {
             enabled: true,
-            entryAreas: [{ high: tslamidpoint, low: tslago }],
+            entryAreas: [{ high: 380, low: tslasupport }],
             finalTargets: [
-                { text: "418", partialCount: 1, atr: 0, rrr: 0, level: 418 },
-                { text: "425", partialCount: 1, atr: 0, rrr: 0, level: 425 },
+                { text: "370", partialCount: 1, atr: 0, rrr: 0, level: tslamidpoint },
+                { text: "380", partialCount: 3, atr: 0, rrr: 0, level: 380 },
             ],
             gapAndGoPlan: {
                 midpointCheck: tslamidpoint,
-                nearAboveConsolidationRange: "gap level",
+                nearAboveConsolidationRange: "market double bottom low ",
             },
             levelMomentumPlan: createDefaultLevelMomentumPlan(),
         },
