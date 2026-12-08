@@ -63,7 +63,7 @@ export const stocksTradingPlans: TradingPlans.TradingPlans[] = [
             average: 8.7,
         },
         keyLevels: { zones: [] },
-        fixedShares: [50, 100, 200, 300, 400],
+        fixedShares: [],
         corePlan: `buy the dip to 150.
         1. clear 150 bids and reclaim
         2. 150 bids lift the price
@@ -110,7 +110,7 @@ export const stocksTradingPlans: TradingPlans.TradingPlans[] = [
             average: 43,
         },
         keyLevels: { zones: [], otherLevels: [] },
-        fixedShares: [25, 50, 75, 100],
+        fixedShares: [],
         corePlan: `468 is the level AMD gap up on NVDA CEO news. now we lost it. 
         buyers will be trapped. short bids breakdown as long as AMD is below 468.
         if AMD reclaim 468, go long when bids below to form. flip short if those bids lose `,
@@ -156,7 +156,7 @@ export const stocksTradingPlans: TradingPlans.TradingPlans[] = [
             average: 10,
         },
         keyLevels: { zones: [], otherLevels: [] },
-        fixedShares: [100, 200, 300, 400, 500],
+        fixedShares: [],
         corePlan: `buy the dip to 83.
         1. 83 bid hold retest
         2. reclaim 2 bids above 83
@@ -205,7 +205,7 @@ export const stocksTradingPlans: TradingPlans.TradingPlans[] = [
             average: 8,
         },
         keyLevels: { zones: [], otherLevels: [] },
-        fixedShares: [50, 100, 200, 300, 400],
+        fixedShares: [],
         corePlan: `momentum short below 70.37. for long, must wait for a retest or use a bid below 70.37`,
         short: {
             enabled: true,
@@ -249,7 +249,7 @@ export const stocksTradingPlans: TradingPlans.TradingPlans[] = [
             average: 14.8,
         },
         keyLevels: { zones: [], otherLevels: [] },
-        fixedShares: [25, 50, 75, 100, 200],
+        fixedShares: [],
         corePlan: `long above 256.73 and short below it. if we open too far above it, skip short due to stop too wide
         long bids hold.`,
         short: {
@@ -294,7 +294,7 @@ export const stocksTradingPlans: TradingPlans.TradingPlans[] = [
             average: 18,
         },
         keyLevels: { zones: [], otherLevels: [] },
-        fixedShares: [25, 50, 100, 150, 200, 300],
+        fixedShares: [],
         corePlan: `above 414.23, long only as gap and go, stop using a bid near under 414, slip short if stop out. 
         near below 414.23, short first bid breakdown as a scalp with tight stop. flip long if reclaim bids
         best setup is long/short near 414. otherwise, need a deeper pullback to 400 to set up for a slower long.
@@ -341,7 +341,7 @@ export const stocksTradingPlans: TradingPlans.TradingPlans[] = [
             average: 1.45,
         },
         keyLevels: { zones: [], otherLevels: [] },
-        fixedShares: [250, 500, 1000,],
+        fixedShares: [],
         corePlan: ``,
         short: {
             enabled: false,
@@ -385,7 +385,7 @@ export const stocksTradingPlans: TradingPlans.TradingPlans[] = [
             average: 0.8,
         },
         keyLevels: { zones: [], otherLevels: [] },
-        fixedShares: [500, 1000, 2000],
+        fixedShares: [],
         corePlan: `long above 16.42, better to wait for a dip to retest this level.
         short if rejected from 17.39. of short the breakdown of 16.42`,
         short: {
@@ -430,7 +430,7 @@ export const stocksTradingPlans: TradingPlans.TradingPlans[] = [
             average: 7.34,
         },
         keyLevels: { zones: [], otherLevels: [] },
-        fixedShares: [25, 50, 100, 200, 300],
+        fixedShares: [],
         corePlan: `long above 16.42, better to wait for a dip to retest this level.
         short if rejected from 17.39. of short the breakdown of 16.42`,
         short: {
