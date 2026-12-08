@@ -16,7 +16,7 @@ const createDefaultLevelMomentumPlan = (): TradingPlans.LevelMomentumPlan => ({
 });
 
 export const stockSelections: string[] = [
-    'TSLA'
+    'META', 'TSLA'
 ];
 
 
@@ -42,9 +42,9 @@ const sgapfill = 27.66;
 const smidshort = 28.47;
 const smidlong = 30;
 
-const ttdlongstart = 16.42;
-const ttdshortstart = 17.37;
-const ttdmidshort = 16.9;
+const metalongstart = 659;
+const metashortstart = 681;
+const metamiddle = 670;
 
 const orcllevel = 100;
 export const stocksTradingPlans: TradingPlans.TradingPlans[] = [
@@ -284,45 +284,44 @@ export const stocksTradingPlans: TradingPlans.TradingPlans[] = [
         strongHold: false,
         bookmapPatternsToMonitor: [],
         analysis: {
-            gap: { pdc: 410 },
+            gap: { pdc: 368 },
             waitForBidRetest: "no",
             waitForOfferRetest: "no",
         },
         vwapCorrection: { open: 0, volumeSum: 0, tradingSum: 0 },
         marketCapInMillions: Constants.marketCaps.TSLA,
         atr: {
-            average: 18,
+            average: 20,
         },
         keyLevels: { zones: [], otherLevels: [] },
         fixedShares: [],
-        corePlan: `above 414.23, long only as gap and go, stop using a bid near under 414, slip short if stop out. 
-        near below 414.23, short first bid breakdown as a scalp with tight stop. flip long if reclaim bids
-        best setup is long/short near 414. otherwise, need a deeper pullback to 400 to set up for a slower long.
-        update: TSLA is stronger than SPY during selloff, so long only.`,
+        corePlan: `buyers defended 11/25 low yesterday, today it gapped down on downgrade. i will short if it breakdown yesterday low 357.64. Entry on bids breakdown near 357.64. Stop is reclaim the bid 
+        before entry bid. target is 50% at 343-340. `,
         short: {
             enabled: true,
-            entryAreas: [{ high: 382, low: 368 }],
+            entryAreas: [{ high: tslasupport, low: 348 }],
             finalTargets: [
-                { text: "370", partialCount: 1, atr: 0, rrr: 0, level: 370 },
-                { text: "360", partialCount: 3, atr: 0, rrr: 0, level: 360 },
+                { text: "343", partialCount: 4, atr: 0, rrr: 0, level: 343 },
+                { text: "340", partialCount: 1, atr: 0, rrr: 0, level: 340 },
             ],
             gapDownAndGoDownPlan: {
-                buyersTrappedBelowThisLevel: 380,
-                midpointCheck: 407,
+                buyersTrappedBelowThisLevel: tslasupport,
+                midpointCheck: 348,
             },
             levelMomentumPlan: createDefaultLevelMomentumPlan(),
         },
         long: {
-            enabled: true,
+            enabled: false,
             entryAreas: [{ high: 380, low: tslasupport }],
             finalTargets: [
                 { text: "370", partialCount: 1, atr: 0, rrr: 0, level: tslamidpoint },
                 { text: "380", partialCount: 3, atr: 0, rrr: 0, level: 380 },
             ],
+            /*
             gapAndGoPlan: {
                 midpointCheck: tslamidpoint,
                 nearAboveConsolidationRange: "market double bottom low ",
-            },
+            },*/
             levelMomentumPlan: createDefaultLevelMomentumPlan(),
         },
     },
@@ -371,46 +370,46 @@ export const stocksTradingPlans: TradingPlans.TradingPlans[] = [
         },
     },
     {
-        symbol: 'TTD',
+        symbol: 'META',
         strongHold: false,
         bookmapPatternsToMonitor: [],
         analysis: {
-            gap: { pdc: 15 },
+            gap: { pdc: 650 },
             waitForBidRetest: "no",
             waitForOfferRetest: "no",
         },
         vwapCorrection: { open: 0, volumeSum: 0, tradingSum: 0 },
-        marketCapInMillions: Constants.marketCaps.TTD,
+        marketCapInMillions: Constants.marketCaps.META,
         atr: {
-            average: 0.8,
+            average: 25,
         },
         keyLevels: { zones: [], otherLevels: [] },
         fixedShares: [],
-        corePlan: `long above 16.42, better to wait for a dip to retest this level.
-        short if rejected from 17.39. of short the breakdown of 16.42`,
+        corePlan: `META will gap up above yesterday high and 50 day moving average. It previously sold off from earnings quickly from 681. So I expect it can run fast from 660 to 680. 
+        Long plan is wait for a pullback to 659 and long when bids near 659 hold or step up. target last 30% at 680 and keep 10% to 688 for a gap fill.
+        If it doesn't pull back and directly run to 680, I will short a quick reversal from 681 on an offer rejection or small bid breakdown near 681.`,
         short: {
             enabled: true,
-            entryAreas: [{ high: ttdshortstart, low: ttdmidshort }, { high: ttdlongstart, low: 10 }],
+            entryAreas: [{ high: metashortstart, low: metamiddle }],
             finalTargets: [
-                { text: "407", partialCount: 1, atr: 0, rrr: 0, level: 407 },
-                { text: "400", partialCount: 1, atr: 0, rrr: 0, level: 400 },
+
             ],
             gapAndCrapPlan: {
-                extendedGapUpInAtr: 2.6,
-                midpointCheck: ttdmidshort,
+                extendedGapUpInAtr: 1,
+                midpointCheck: metamiddle,
             },
             levelMomentumPlan: createDefaultLevelMomentumPlan(),
         },
         long: {
             enabled: true,
-            entryAreas: [{ high: 18, low: ttdlongstart }],
+            entryAreas: [{ high: metamiddle, low: metalongstart }],
             finalTargets: [
-                { text: "19", partialCount: 1, atr: 0, rrr: 0, level: 19 },
-                { text: "gap fill", partialCount: 1, atr: 0, rrr: 0, level: ttdshortstart },
+                { text: "680", partialCount: 3, atr: 0, rrr: 0, level: 680 },
+                { text: "688", partialCount: 1, atr: 0, rrr: 0, level: 688 },
             ],
             gapAndGoPlan: {
-                midpointCheck: 18,
-                nearAboveConsolidationRange: "gap level",
+                midpointCheck: metamiddle,
+                nearAboveConsolidationRange: "above yesterday high and 50 moving average",
             },
             levelMomentumPlan: createDefaultLevelMomentumPlan(),
         },
@@ -448,10 +447,10 @@ export const stocksTradingPlans: TradingPlans.TradingPlans[] = [
         },
         long: {
             enabled: false,
-            entryAreas: [{ high: 18, low: ttdlongstart }],
+            entryAreas: [{ high: 18, low: metalongstart }],
             finalTargets: [
                 { text: "19", partialCount: 1, atr: 0, rrr: 0, level: 19 },
-                { text: "gap fill", partialCount: 1, atr: 0, rrr: 0, level: ttdshortstart },
+                { text: "gap fill", partialCount: 1, atr: 0, rrr: 0, level: metashortstart },
             ],
             /*
             gapAndGoPlan: {
