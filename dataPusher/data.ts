@@ -16,7 +16,7 @@ const createDefaultLevelMomentumPlan = (): TradingPlans.LevelMomentumPlan => ({
 });
 
 export const stockSelections: string[] = [
-    'META', 'TSLA'
+    'CHWY', 'LULU'
 ];
 
 
@@ -37,10 +37,10 @@ const crwdlevel = 256.73;
 const crwdshort = 250;
 const crwdmidlong = 284;
 
-const spivot = 29.29;
+const chwytop = 25.38;
 const sgapfill = 27.66;
 const smidshort = 28.47;
-const smidlong = 30;
+const chwylong = 23.83;
 
 const metalongstart = 659;
 const metashortstart = 681;
@@ -326,44 +326,91 @@ export const stocksTradingPlans: TradingPlans.TradingPlans[] = [
         },
     },
     {
-        symbol: 'S',
+        symbol: 'CHWY',
         strongHold: false,
         bookmapPatternsToMonitor: [],
         analysis: {
-            gap: { pdc: 26.58 },
+            gap: { pdc: 20 },
             waitForBidRetest: "no",
             waitForOfferRetest: "no",
         },
         vwapCorrection: { open: 0, volumeSum: 0, tradingSum: 0 },
-        marketCapInMillions: Constants.marketCaps.S,
+        marketCapInMillions: Constants.marketCaps.CHWY,
         atr: {
-            average: 1.45,
+            average: 0.83,
         },
         keyLevels: { zones: [], otherLevels: [] },
         fixedShares: [],
-        corePlan: ``,
+        corePlan: `gap and crap due to 4.5 ATR gap up. also gap and go above 2 key levels:
+        Short gap and crap as long as entry is below 25.38, short right at the open or first bids breakdown.
+        target 30% at 23.83 and 20% at 200 day moving average 22.33
+        Long gap and go near above 23.83 or near above 25.38. take exits into the momentum, like 1 ATR, no clear targets`,
         short: {
-            enabled: false,
-            entryAreas: [{ high: spivot, low: smidshort }],
+            enabled: true,
+            entryAreas: [{ high: chwytop, low: 22.33 }],
             finalTargets: [
-                { text: "gap fill", partialCount: 1, atr: 0, rrr: 0, level: sgapfill },
-                { text: "mid short", partialCount: 1, atr: 0, rrr: 0, level: smidshort },
+                { text: "200 ma", partialCount: 2, atr: 0, rrr: 0, level: 22.33 },
+                { text: "long start", partialCount: 3, atr: 0, rrr: 0, level: chwylong },
             ],
             gapAndCrapPlan: {
-                extendedGapUpInAtr: 1.5,
-                midpointCheck: smidlong,
+                extendedGapUpInAtr: 4.5,
+                midpointCheck: 22,
             },
             levelMomentumPlan: createDefaultLevelMomentumPlan(),
         },
         long: {
             enabled: true,
-            entryAreas: [{ high: smidlong, low: spivot }],
+            entryAreas: [{ high: 24.6, low: chwylong }, { high: 26, low: 25.38 }],
             finalTargets: [
-                { text: "mid long", partialCount: 1, atr: 0, rrr: 0, level: smidlong },
-                { text: "ath", partialCount: 1, atr: 0, rrr: 0, level: 30.76 },
+
             ],
             gapAndGoPlan: {
-                midpointCheck: smidlong,
+                midpointCheck: 26,
+                nearAboveConsolidationRange: "gap level",
+            },
+            levelMomentumPlan: createDefaultLevelMomentumPlan(),
+        },
+    },
+    {
+        symbol: 'LULU',
+        strongHold: false,
+        bookmapPatternsToMonitor: [],
+        analysis: {
+            gap: { pdc: 96 },
+            waitForBidRetest: "no",
+            waitForOfferRetest: "no",
+        },
+        vwapCorrection: { open: 0, volumeSum: 0, tradingSum: 0 },
+        marketCapInMillions: Constants.marketCaps.LULU,
+        atr: {
+            average: 4.4,
+        },
+        keyLevels: { zones: [], otherLevels: [] },
+        fixedShares: [],
+        corePlan: `long above 90.38, short below 90.38.
+        if open above 90.38, wait for it to test a large bid at 90, long if hold and short if fail to hold. or long if a bid from 90 step up to higher.
+        if open below 90.38, wait for a small pop, look for a bid under 90, long if hold and short if fail to hold.
+        long target is 30% at gap fill 95, short target is 30% at premarket low 87.4`,
+        short: {
+            enabled: true,
+            entryAreas: [{ high: 90.38, low: 80 }],
+            finalTargets: [
+                { text: "pm low", partialCount: 3, atr: 0, rrr: 0, level: 87.4 },
+            ],
+            gapDownAndGoDownPlan: {
+                buyersTrappedBelowThisLevel: 90.38,
+                midpointCheck: 88,
+            },
+            levelMomentumPlan: createDefaultLevelMomentumPlan(),
+        },
+        long: {
+            enabled: true,
+            entryAreas: [{ high: 92.5, low: 90.38 },],
+            finalTargets: [
+                { text: 'gap fill', partialCount: 3, atr: 0, rrr: 0, level: 95 }
+            ],
+            gapAndGoPlan: {
+                midpointCheck: 92.5,
                 nearAboveConsolidationRange: "gap level",
             },
             levelMomentumPlan: createDefaultLevelMomentumPlan(),
