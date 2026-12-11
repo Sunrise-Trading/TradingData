@@ -16,7 +16,7 @@ const createDefaultLevelMomentumPlan = (): TradingPlans.LevelMomentumPlan => ({
 });
 
 export const stockSelections: string[] = [
-    'CHWY', 'LULU'
+    'NVDA', 'MU', 'DELL'
 ];
 
 
@@ -37,7 +37,7 @@ const crwdlevel = 256.73;
 const crwdshort = 250;
 const crwdmidlong = 284;
 
-const chwytop = 25.38;
+const avgotop = 318.05;
 const sgapfill = 27.66;
 const smidshort = 28.47;
 const chwylong = 23.83;
@@ -53,45 +53,44 @@ export const stocksTradingPlans: TradingPlans.TradingPlans[] = [
         strongHold: true,
         bookmapPatternsToMonitor: [],
         analysis: {
-            gap: { pdc: 160 },
+            gap: { pdc: 125.57 },
             waitForBidRetest: "no",
             waitForOfferRetest: "no",
         },
         vwapCorrection: { open: 0, volumeSum: 0, tradingSum: 0 },
         marketCapInMillions: Constants.marketCaps.NVDA,
         atr: {
-            average: 8.7,
+            average: 10,
         },
         keyLevels: { zones: [] },
         fixedShares: [],
-        corePlan: `buy the dip to 150.
-        1. clear 150 bids and reclaim
-        2. 150 bids lift the price
-        3. 2 bids reclaim above 150`,
+        corePlan: `Entry: short the bids breakdown near 124.5
+• Target: premarket low 122.78, then 30% to 120`,
         short: {
             enabled: true,
-            entryAreas: [{ high: 170, low: 120 }],
+            entryAreas: [{ high: 124.5, low: 120 }],
             finalTargets: [
-                { text: "143.73", partialCount: 1, atr: 0, rrr: 0, level: 143.73 },
-                { text: "130", partialCount: 1, atr: 0, rrr: 0, level: 130 },
+                { text: "122.73", partialCount: 1, atr: 0, rrr: 0, level: 122.73 },
+                { text: "120", partialCount: 3, atr: 0, rrr: 0, level: 120 },
             ],
-            gapDownAndGoDownPlan: {
-                midpointCheck: 146.86,
-                buyersTrappedBelowThisLevel: 170,
+            gapAndCrapPlan: {
+                midpointCheck: 123,
+                nearBelowPreviousEventKeyLevel: "panic low 124.5"
             },
             levelMomentumPlan: createDefaultLevelMomentumPlan(),
         },
         long: {
-            enabled: true,
+            enabled: false,
             entryAreas: [{ high: 200, low: 125 }],
             finalTargets: [
                 { text: "160", partialCount: 1, atr: 0, rrr: 0, level: 160 },
                 { text: "155", partialCount: 1, atr: 0, rrr: 0, level: 155 },
             ],
+            /*
             gapAndGoPlan: {
                 midpointCheck: 152,
                 nearPreviousKeyEventLevel: "150",
-            },
+            },*/
             levelMomentumPlan: createDefaultLevelMomentumPlan(),
         },
     },
@@ -326,31 +325,28 @@ export const stocksTradingPlans: TradingPlans.TradingPlans[] = [
         },
     },
     {
-        symbol: 'CHWY',
+        symbol: 'AVGO',
         strongHold: false,
         bookmapPatternsToMonitor: [],
         analysis: {
-            gap: { pdc: 20 },
+            gap: { pdc: 316 },
             waitForBidRetest: "no",
             waitForOfferRetest: "no",
         },
         vwapCorrection: { open: 0, volumeSum: 0, tradingSum: 0 },
-        marketCapInMillions: Constants.marketCaps.CHWY,
+        marketCapInMillions: Constants.marketCaps.AVGO,
         atr: {
-            average: 0.83,
+            average: 17.5,
         },
         keyLevels: { zones: [], otherLevels: [] },
         fixedShares: [],
-        corePlan: `gap and crap due to 4.5 ATR gap up. also gap and go above 2 key levels:
-        Short gap and crap as long as entry is below 25.38, short right at the open or first bids breakdown.
-        target 30% at 23.83 and 20% at 200 day moving average 22.33
-        Long gap and go near above 23.83 or near above 25.38. take exits into the momentum, like 1 ATR, no clear targets`,
+        corePlan: `gap up and faded, if lose yesterday high 318.05, its gain all gone for a new short.
+        short bids breakdown below 318.05`,
         short: {
             enabled: true,
-            entryAreas: [{ high: chwytop, low: 22.33 }],
+            entryAreas: [{ high: avgotop, low: 22.33 }],
             finalTargets: [
-                { text: "200 ma", partialCount: 2, atr: 0, rrr: 0, level: 22.33 },
-                { text: "long start", partialCount: 3, atr: 0, rrr: 0, level: chwylong },
+
             ],
             gapAndCrapPlan: {
                 extendedGapUpInAtr: 4.5,
@@ -359,58 +355,57 @@ export const stocksTradingPlans: TradingPlans.TradingPlans[] = [
             levelMomentumPlan: createDefaultLevelMomentumPlan(),
         },
         long: {
-            enabled: true,
+            enabled: false,
             entryAreas: [{ high: 24.6, low: chwylong }, { high: 26, low: 25.38 }],
             finalTargets: [
 
             ],
+            /*
             gapAndGoPlan: {
                 midpointCheck: 26,
                 nearAboveConsolidationRange: "gap level",
-            },
+            },*/
             levelMomentumPlan: createDefaultLevelMomentumPlan(),
         },
     },
     {
-        symbol: 'LULU',
+        symbol: 'MU',
         strongHold: false,
         bookmapPatternsToMonitor: [],
         analysis: {
-            gap: { pdc: 96 },
+            gap: { pdc: 709 },
             waitForBidRetest: "no",
             waitForOfferRetest: "no",
         },
         vwapCorrection: { open: 0, volumeSum: 0, tradingSum: 0 },
         marketCapInMillions: Constants.marketCaps.LULU,
         atr: {
-            average: 4.4,
+            average: 63,
         },
         keyLevels: { zones: [], otherLevels: [] },
         fixedShares: [],
-        corePlan: `long above 90.38, short below 90.38.
-        if open above 90.38, wait for it to test a large bid at 90, long if hold and short if fail to hold. or long if a bid from 90 step up to higher.
-        if open below 90.38, wait for a small pop, look for a bid under 90, long if hold and short if fail to hold.
-        long target is 30% at gap fill 95, short target is 30% at premarket low 87.4`,
+        corePlan: `MU has been strong last 2 days possible due to the buy back program, i will long the first bids step up. above 2 previous days low. `,
         short: {
-            enabled: true,
+            enabled: false,
             entryAreas: [{ high: 90.38, low: 80 }],
             finalTargets: [
                 { text: "pm low", partialCount: 3, atr: 0, rrr: 0, level: 87.4 },
             ],
+            /*
             gapDownAndGoDownPlan: {
                 buyersTrappedBelowThisLevel: 90.38,
                 midpointCheck: 88,
-            },
+            },*/
             levelMomentumPlan: createDefaultLevelMomentumPlan(),
         },
         long: {
             enabled: true,
-            entryAreas: [{ high: 92.5, low: 90.38 },],
+            entryAreas: [{ high: 900, low: 660 },],
             finalTargets: [
-                { text: 'gap fill', partialCount: 3, atr: 0, rrr: 0, level: 95 }
+                { text: '770', partialCount: 2, atr: 0, rrr: 0, level: 770 }
             ],
             gapAndGoPlan: {
-                midpointCheck: 92.5,
+                midpointCheck: 900,
                 nearAboveConsolidationRange: "gap level",
             },
             levelMomentumPlan: createDefaultLevelMomentumPlan(),
@@ -495,6 +490,52 @@ export const stocksTradingPlans: TradingPlans.TradingPlans[] = [
         long: {
             enabled: false,
             entryAreas: [{ high: 18, low: metalongstart }],
+            finalTargets: [
+                { text: "19", partialCount: 1, atr: 0, rrr: 0, level: 19 },
+                { text: "gap fill", partialCount: 1, atr: 0, rrr: 0, level: metashortstart },
+            ],
+            /*
+            gapAndGoPlan: {
+                midpointCheck: 18,
+                nearAboveConsolidationRange: "gap level",
+            },*/
+            levelMomentumPlan: createDefaultLevelMomentumPlan(),
+        },
+    },
+    {
+        symbol: 'DELL',
+        strongHold: false,
+        bookmapPatternsToMonitor: [],
+        analysis: {
+            gap: { pdc: 329 },
+            waitForBidRetest: "no",
+            waitForOfferRetest: "no",
+        },
+        vwapCorrection: { open: 0, volumeSum: 0, tradingSum: 0 },
+        marketCapInMillions: Constants.marketCaps.DELL,
+        atr: {
+            average: 31,
+        },
+        keyLevels: { zones: [], otherLevels: [] },
+        fixedShares: [],
+        corePlan: `long above 16.42, better to wait for a dip to retest this level.
+        short if rejected from 17.39. of short the breakdown of 16.42`,
+        short: {
+            enabled: true,
+            entryAreas: [{ high: 320, low: 297.5 },],
+            finalTargets: [
+                { text: "300", partialCount: 1, atr: 0, rrr: 0, level: 300 },
+                { text: "275", partialCount: 2, atr: 0, rrr: 0, level: 275 },
+            ],
+            gapDownAndGoDownPlan: {
+                buyersTrappedBelowThisLevel: 320,
+                midpointCheck: 297.5,
+            },
+            levelMomentumPlan: createDefaultLevelMomentumPlan(),
+        },
+        long: {
+            enabled: false,
+            entryAreas: [{ high: 18, low: 15 }],
             finalTargets: [
                 { text: "19", partialCount: 1, atr: 0, rrr: 0, level: 19 },
                 { text: "gap fill", partialCount: 1, atr: 0, rrr: 0, level: metashortstart },
