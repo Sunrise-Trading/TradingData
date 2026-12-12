@@ -400,7 +400,7 @@ export const stocksTradingPlans: TradingPlans.TradingPlans[] = [
         },
         long: {
             enabled: true,
-            entryAreas: [{ high: 900, low: 660 },],
+            entryAreas: [{ low: 660 }],
             finalTargets: [
                 { text: '770', partialCount: 2, atr: 0, rrr: 0, level: 770 }
             ],

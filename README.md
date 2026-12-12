@@ -34,7 +34,7 @@ long: {
     enabled: true,
     entryAreas: [
         { low: 100, high: 105 },
-        { low: 110, high: 999999 },
+        { low: 110 }, // no upper boundary
     ],
     // firstTargetToAdd, finalTargets, setups, etc.
 },
@@ -42,15 +42,16 @@ short: {
     enabled: true,
     entryAreas: [
         { low: 95, high: 100 },
-        { low: 0, high: 90 },
+        { high: 90 }, // no lower boundary
     ],
     // firstTargetToAdd, finalTargets, setups, etc.
 },
 ```
 
-Both `low` and `high` are required and inclusive. Use a very small low or very
-large high for an effectively open-ended area. Bounds must be finite numbers,
-with `low <= high`. Entry is allowed if any area matches. Areas can overlap or
+Either `low` or `high` may be omitted for an open end; at least one is required.
+Provided bounds must be finite numbers and are inclusive; when both are supplied,
+`low <= high`. `{}` and explicit null bounds are invalid. Entry is allowed if any
+area matches. Areas can overlap or
 appear in any order. `entryAreas` is required on both directions and defaults
 to `[]`, which blocks all entries for that direction until you fill it in.
 Older configuration payloads without the field also default to `[]` in Bookmap.
@@ -64,7 +65,8 @@ orders are not automatically canceled if the configuration changes. Independent
 extended-hours limit controls do not use these regular-session rules.
 
 Bookmap draws each enabled long entry area in green and each enabled short entry
-area in red. Setup support/resistance zones are no longer drawn automatically.
+area in red. Open ends shade to the corresponding chart edge.
+Setup support/resistance zones are no longer drawn automatically.
 Separate custom `keyLevels.zones` remain available.
 
 These are manual areas: the bot does not calculate them from entries, targets,
