@@ -16,7 +16,7 @@ const createDefaultLevelMomentumPlan = (): TradingPlans.LevelMomentumPlan => ({
 });
 
 export const stockSelections: string[] = [
-    'NVDA', 'MU', 'DELL'
+    'MU',
 ];
 
 
