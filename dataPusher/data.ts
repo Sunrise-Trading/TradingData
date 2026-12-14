@@ -378,13 +378,13 @@ export const stocksTradingPlans: TradingPlans.TradingPlans[] = [
             waitForOfferRetest: "no",
         },
         vwapCorrection: { open: 0, volumeSum: 0, tradingSum: 0 },
-        marketCapInMillions: Constants.marketCaps.LULU,
+        marketCapInMillions: Constants.marketCaps.MU,
         atr: {
             average: 63,
         },
         keyLevels: { zones: [], otherLevels: [] },
         fixedShares: [],
-        corePlan: `MU has been strong last 2 days possible due to the buy back program, i will long the first bids step up. above 2 previous days low. `,
+        corePlan: `MU has been strong last 2 days possible due to the buy back program, i will long the first bids step up. above previous days low. `,
         short: {
             enabled: false,
             entryAreas: [{ high: 90.38, low: 80 }],
@@ -400,12 +400,12 @@ export const stocksTradingPlans: TradingPlans.TradingPlans[] = [
         },
         long: {
             enabled: true,
-            entryAreas: [{ low: 660 }],
+            entryAreas: [{ low: 720 }],
             finalTargets: [
-                { text: '770', partialCount: 2, atr: 0, rrr: 0, level: 770 }
+                { text: '776', partialCount: 2, atr: 0, rrr: 0, level: 770 }
             ],
             gapAndGoPlan: {
-                midpointCheck: 900,
+                midpointCheck: 829,
                 nearAboveConsolidationRange: "gap level",
             },
             levelMomentumPlan: createDefaultLevelMomentumPlan(),
