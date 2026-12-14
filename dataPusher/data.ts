@@ -400,9 +400,10 @@ export const stocksTradingPlans: TradingPlans.TradingPlans[] = [
         },
         long: {
             enabled: true,
-            entryAreas: [{ low: 720 }],
+            entryAreas: [{ low: 720, high: 900 }],
             finalTargets: [
-                { text: '776', partialCount: 2, atr: 0, rrr: 0, level: 770 }
+                { text: '776', partialCount: 2, atr: 0, rrr: 0, level: 770 },
+                { text: '790', partialCount: 2, atr: 0, rrr: 0, level: 790 }
             ],
             gapAndGoPlan: {
                 midpointCheck: 829,
