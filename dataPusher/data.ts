@@ -16,7 +16,7 @@ const createDefaultLevelMomentumPlan = (): TradingPlans.LevelMomentumPlan => ({
 });
 
 export const stockSelections: string[] = [
-    'MU',
+    'MU', 'ORCL'
 ];
 
 
@@ -46,7 +46,7 @@ const metalongstart = 659;
 const metashortstart = 681;
 const metamiddle = 670;
 
-const orcllevel = 100;
+const orcllevel = 104.59;
 export const stocksTradingPlans: TradingPlans.TradingPlans[] = [
     {
         symbol: 'NVDA',
@@ -373,7 +373,7 @@ export const stocksTradingPlans: TradingPlans.TradingPlans[] = [
         strongHold: false,
         bookmapPatternsToMonitor: [],
         analysis: {
-            gap: { pdc: 709 },
+            gap: { pdc: 739 },
             waitForBidRetest: "no",
             waitForOfferRetest: "no",
         },
@@ -387,7 +387,7 @@ export const stocksTradingPlans: TradingPlans.TradingPlans[] = [
         corePlan: `MU has been strong last 2 days possible due to the buy back program, i will long the first bids step up. above previous days low. `,
         short: {
             enabled: false,
-            entryAreas: [{ high: 90.38, low: 80 }],
+            entryAreas: [],
             finalTargets: [
                 { text: "pm low", partialCount: 3, atr: 0, rrr: 0, level: 87.4 },
             ],
@@ -400,10 +400,10 @@ export const stocksTradingPlans: TradingPlans.TradingPlans[] = [
         },
         long: {
             enabled: true,
-            entryAreas: [{ low: 720, high: 900 }],
+            entryAreas: [{ low: 738, high: 900 }],
             finalTargets: [
-                { text: '776', partialCount: 2, atr: 0, rrr: 0, level: 770 },
-                { text: '790', partialCount: 2, atr: 0, rrr: 0, level: 790 }
+                { text: '800', partialCount: 1, atr: 0, rrr: 0, level: 800 },
+                { text: '810', partialCount: 1, atr: 0, rrr: 0, level: 810 }
             ],
             gapAndGoPlan: {
                 midpointCheck: 829,
@@ -462,44 +462,42 @@ export const stocksTradingPlans: TradingPlans.TradingPlans[] = [
         strongHold: false,
         bookmapPatternsToMonitor: [],
         analysis: {
-            gap: { pdc: 107 },
+            gap: { pdc: 98 },
             waitForBidRetest: "no",
             waitForOfferRetest: "no",
         },
         vwapCorrection: { open: 0, volumeSum: 0, tradingSum: 0 },
         marketCapInMillions: Constants.marketCaps.ORCL,
         atr: {
-            average: 7.34,
+            average: 6.73,
         },
         keyLevels: { zones: [], otherLevels: [] },
         fixedShares: [],
-        corePlan: `long above 16.42, better to wait for a dip to retest this level.
-        short if rejected from 17.39. of short the breakdown of 16.42`,
+        corePlan: `use 104.59 gap as the key level, long above it and short below it.
+        use a bid near 104.59 to long when bid holds the price or short when that bid breakdown 
+        look for a $5 move in either direction for 30%`,
         short: {
             enabled: true,
             entryAreas: [{ high: orcllevel, low: 50 },],
             finalTargets: [
-                { text: "99", partialCount: 1, atr: 0, rrr: 0, level: 99 },
-                { text: "95", partialCount: 1, atr: 0, rrr: 0, level: 95 },
+                { text: "$5", partialCount: 3, atr: 0, rrr: 0, level: 100 },
             ],
-            gapDownAndGoDownPlan: {
-                buyersTrappedBelowThisLevel: orcllevel,
+            gapAndCrapPlan: {
+                extendedGapUpInAtr: 1,
                 midpointCheck: 50,
             },
             levelMomentumPlan: createDefaultLevelMomentumPlan(),
         },
         long: {
             enabled: false,
-            entryAreas: [{ high: 18, low: metalongstart }],
+            entryAreas: [{ high: 110, low: orcllevel }],
             finalTargets: [
-                { text: "19", partialCount: 1, atr: 0, rrr: 0, level: 19 },
-                { text: "gap fill", partialCount: 1, atr: 0, rrr: 0, level: metashortstart },
+                { text: "110", partialCount: 3, atr: 0, rrr: 0, level: 110 },
             ],
-            /*
             gapAndGoPlan: {
-                midpointCheck: 18,
-                nearAboveConsolidationRange: "gap level",
-            },*/
+                nearPreviousKeyEventLevel: "gap level",
+                midpointCheck: 108,
+            },
             levelMomentumPlan: createDefaultLevelMomentumPlan(),
         },
     },
