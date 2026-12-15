@@ -489,7 +489,7 @@ export const stocksTradingPlans: TradingPlans.TradingPlans[] = [
             levelMomentumPlan: createDefaultLevelMomentumPlan(),
         },
         long: {
-            enabled: false,
+            enabled: true,
             entryAreas: [{ high: 110, low: orcllevel }],
             finalTargets: [
                 { text: "110", partialCount: 3, atr: 0, rrr: 0, level: 110 },
