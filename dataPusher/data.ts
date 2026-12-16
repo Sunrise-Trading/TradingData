@@ -16,7 +16,7 @@ const createDefaultLevelMomentumPlan = (): TradingPlans.LevelMomentumPlan => ({
 });
 
 export const stockSelections: string[] = [
-    'MU', 'ORCL'
+    'MU',
 ];
 
 
@@ -373,7 +373,7 @@ export const stocksTradingPlans: TradingPlans.TradingPlans[] = [
         strongHold: false,
         bookmapPatternsToMonitor: [],
         analysis: {
-            gap: { pdc: 739 },
+            gap: { pdc: 743 },
             waitForBidRetest: "no",
             waitForOfferRetest: "no",
         },
@@ -400,13 +400,12 @@ export const stocksTradingPlans: TradingPlans.TradingPlans[] = [
         },
         long: {
             enabled: true,
-            entryAreas: [{ low: 738, high: 900 }],
+            entryAreas: [{ low: 741, high: 900 }],
             finalTargets: [
-                { text: '800', partialCount: 1, atr: 0, rrr: 0, level: 800 },
-                { text: '810', partialCount: 1, atr: 0, rrr: 0, level: 810 }
+                { text: "800", partialCount: 2, atr: 0, rrr: 0, level: 800 },
             ],
             gapAndGoPlan: {
-                midpointCheck: 829,
+                midpointCheck: 900,
                 nearAboveConsolidationRange: "gap level",
             },
             levelMomentumPlan: createDefaultLevelMomentumPlan(),
