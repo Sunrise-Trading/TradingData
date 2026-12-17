@@ -16,7 +16,7 @@ const createDefaultLevelMomentumPlan = (): TradingPlans.LevelMomentumPlan => ({
 });
 
 export const stockSelections: string[] = [
-    'MU',
+    'MU', 'MRNA'
 ];
 
 
@@ -501,18 +501,18 @@ export const stocksTradingPlans: TradingPlans.TradingPlans[] = [
         },
     },
     {
-        symbol: 'DELL',
+        symbol: 'MRNA',
         strongHold: false,
         bookmapPatternsToMonitor: [],
         analysis: {
-            gap: { pdc: 329 },
+            gap: { pdc: 220 },
             waitForBidRetest: "no",
             waitForOfferRetest: "no",
         },
         vwapCorrection: { open: 0, volumeSum: 0, tradingSum: 0 },
         marketCapInMillions: Constants.marketCaps.DELL,
         atr: {
-            average: 31,
+            average: 10,
         },
         keyLevels: { zones: [], otherLevels: [] },
         fixedShares: [],
@@ -520,29 +520,27 @@ export const stocksTradingPlans: TradingPlans.TradingPlans[] = [
         short if rejected from 17.39. of short the breakdown of 16.42`,
         short: {
             enabled: true,
-            entryAreas: [{ high: 320, low: 297.5 },],
+            entryAreas: [{ high: 271.39, low: 245 },],
             finalTargets: [
-                { text: "300", partialCount: 1, atr: 0, rrr: 0, level: 300 },
-                { text: "275", partialCount: 2, atr: 0, rrr: 0, level: 275 },
+                { text: "261", partialCount: 1, atr: 0, rrr: 0, level: 261 },
             ],
-            gapDownAndGoDownPlan: {
-                buyersTrappedBelowThisLevel: 320,
-                midpointCheck: 297.5,
+            gapAndCrapPlan: {
+                nearBelowPreviousEventKeyLevel: "271.39",
+                midpointCheck: 245,
             },
             levelMomentumPlan: createDefaultLevelMomentumPlan(),
         },
         long: {
-            enabled: false,
-            entryAreas: [{ high: 18, low: 15 }],
+            enabled: true,
+            entryAreas: [{ high: 300, low: 271.39 }],
             finalTargets: [
-                { text: "19", partialCount: 1, atr: 0, rrr: 0, level: 19 },
-                { text: "gap fill", partialCount: 1, atr: 0, rrr: 0, level: metashortstart },
+                { text: "280", partialCount: 1, atr: 0, rrr: 0, level: 280 },
             ],
-            /*
+
             gapAndGoPlan: {
-                midpointCheck: 18,
+                midpointCheck: 300,
                 nearAboveConsolidationRange: "gap level",
-            },*/
+            },
             levelMomentumPlan: createDefaultLevelMomentumPlan(),
         },
     },
