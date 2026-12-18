@@ -16,7 +16,7 @@ const createDefaultLevelMomentumPlan = (): TradingPlans.LevelMomentumPlan => ({
 });
 
 export const stockSelections: string[] = [
-    'MU', 'MRNA'
+    'MU',
 ];
 
 
@@ -38,8 +38,7 @@ const crwdshort = 250;
 const crwdmidlong = 284;
 
 const avgotop = 318.05;
-const sgapfill = 27.66;
-const smidshort = 28.47;
+const mulevel = 811.67;
 const chwylong = 23.83;
 
 const metalongstart = 659;
@@ -373,7 +372,7 @@ export const stocksTradingPlans: TradingPlans.TradingPlans[] = [
         strongHold: false,
         bookmapPatternsToMonitor: [],
         analysis: {
-            gap: { pdc: 743 },
+            gap: { pdc: 859 },
             waitForBidRetest: "no",
             waitForOfferRetest: "no",
         },
@@ -386,26 +385,25 @@ export const stocksTradingPlans: TradingPlans.TradingPlans[] = [
         fixedShares: [],
         corePlan: `MU has been strong last 2 days possible due to the buy back program, i will long the first bids step up. above previous days low. `,
         short: {
-            enabled: false,
-            entryAreas: [],
+            enabled: true,
+            entryAreas: [{ high: mulevel, low: 700 }],
             finalTargets: [
-                { text: "pm low", partialCount: 3, atr: 0, rrr: 0, level: 87.4 },
+
             ],
-            /*
             gapDownAndGoDownPlan: {
-                buyersTrappedBelowThisLevel: 90.38,
-                midpointCheck: 88,
-            },*/
+                buyersTrappedBelowThisLevel: mulevel,
+                midpointCheck: 796,
+            },
             levelMomentumPlan: createDefaultLevelMomentumPlan(),
         },
         long: {
             enabled: true,
-            entryAreas: [{ low: 741, high: 900 }],
+            entryAreas: [{ low: mulevel, high: 820 }],
             finalTargets: [
-                { text: "800", partialCount: 2, atr: 0, rrr: 0, level: 800 },
+
             ],
             gapAndGoPlan: {
-                midpointCheck: 900,
+                midpointCheck: 820,
                 nearAboveConsolidationRange: "gap level",
             },
             levelMomentumPlan: createDefaultLevelMomentumPlan(),
