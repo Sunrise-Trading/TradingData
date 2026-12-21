@@ -16,11 +16,11 @@ const createDefaultLevelMomentumPlan = (): TradingPlans.LevelMomentumPlan => ({
 });
 
 export const stockSelections: string[] = [
-    'MU',
+    'ANT', 'VKTX', 'GOOGL'
 ];
 
 
-const antlevel = 83;
+const antlevel = 155.99;
 const amdswingsupport = 475;
 const amdyhigh = 594;
 const amd200ma = 430;
@@ -37,7 +37,7 @@ const crwdlevel = 256.73;
 const crwdshort = 250;
 const crwdmidlong = 284;
 
-const avgotop = 318.05;
+const vktxlevel = 30.65;
 const mulevel = 811.67;
 const chwylong = 23.83;
 
@@ -46,6 +46,8 @@ const metashortstart = 681;
 const metamiddle = 670;
 
 const orcllevel = 104.59;
+const googleLong = 290;
+
 export const stocksTradingPlans: TradingPlans.TradingPlans[] = [
     {
         symbol: 'NVDA',
@@ -144,37 +146,40 @@ export const stocksTradingPlans: TradingPlans.TradingPlans[] = [
         strongHold: false,
         bookmapPatternsToMonitor: [],
         analysis: {
-            gap: { pdc: 82.7 },
+            gap: { pdc: antlevel },
             waitForBidRetest: "no",
             waitForOfferRetest: "no",
         },
         vwapCorrection: { open: 0, volumeSum: 0, tradingSum: 0 },
         marketCapInMillions: Constants.marketCaps.ANT,
         atr: {
-            average: 10,
+            average: 11.72,
         },
         keyLevels: { zones: [], otherLevels: [] },
         fixedShares: [],
-        corePlan: `buy the dip to 83.
-        1. 83 bid hold retest
-        2. reclaim 2 bids above 83
-        3. 83 bid lift the price`,
+        corePlan: `**ANT — First session in the Nasdaq-100**
+
+🔴 **Short below $155.99**
+• Thesis: Stock was in buy mode leading into the Nasdaq-100 inclusion — buy the rumor, expect sell the news today
+• Entry: Short Bids Breakdown while below yesterday's high $155.99
+• Stop: the high before the bids breakdown
+• If choppy: hold with the original stop
+• Target: $150 premarket low; if that's lost, $145 `,
         short: {
-            enabled: false,
-            entryAreas: [],
+            enabled: true,
+            entryAreas: [{ high: antlevel, low: 80 }],
             finalTargets: [
-                { text: "pm low", partialCount: 1, atr: 0, rrr: 0, level: 81.5 },
-                { text: "75", partialCount: 1, atr: 0, rrr: 0, level: 75 },
+
             ],
-            /*
+
             gapDownAndGoDownPlan: {
                 nearBelowConsolidationRange: { high: antlevel, low: 80 },
                 midpointCheck: 80,
-            },*/
+            },
             levelMomentumPlan: createDefaultLevelMomentumPlan(),
         },
         long: {
-            enabled: true,
+            enabled: false,
             entryAreas: [],
             finalTargets: [
                 { text: "90", partialCount: 1, atr: 0, rrr: 0, level: 90 },
@@ -324,18 +329,18 @@ export const stocksTradingPlans: TradingPlans.TradingPlans[] = [
         },
     },
     {
-        symbol: 'AVGO',
+        symbol: 'VKTX',
         strongHold: false,
         bookmapPatternsToMonitor: [],
         analysis: {
-            gap: { pdc: 316 },
+            gap: { pdc: 38 },
             waitForBidRetest: "no",
             waitForOfferRetest: "no",
         },
         vwapCorrection: { open: 0, volumeSum: 0, tradingSum: 0 },
-        marketCapInMillions: Constants.marketCaps.AVGO,
+        marketCapInMillions: Constants.marketCaps.VKTX,
         atr: {
-            average: 17.5,
+            average: 2.37,
         },
         keyLevels: { zones: [], otherLevels: [] },
         fixedShares: [],
@@ -343,12 +348,12 @@ export const stocksTradingPlans: TradingPlans.TradingPlans[] = [
         short bids breakdown below 318.05`,
         short: {
             enabled: true,
-            entryAreas: [{ high: avgotop, low: 22.33 }],
+            entryAreas: [{ high: vktxlevel, low: 22.33 }],
             finalTargets: [
 
             ],
-            gapAndCrapPlan: {
-                extendedGapUpInAtr: 4.5,
+            gapDownAndGoDownPlan: {
+                buyersTrappedBelowThisLevel: vktxlevel,
                 midpointCheck: 22,
             },
             levelMomentumPlan: createDefaultLevelMomentumPlan(),
@@ -364,6 +369,49 @@ export const stocksTradingPlans: TradingPlans.TradingPlans[] = [
                 midpointCheck: 26,
                 nearAboveConsolidationRange: "gap level",
             },*/
+            levelMomentumPlan: createDefaultLevelMomentumPlan(),
+        },
+    },
+    {
+        symbol: 'GOOGL',
+        strongHold: false,
+        bookmapPatternsToMonitor: [],
+        analysis: {
+            gap: { pdc: 282 },
+            waitForBidRetest: "no",
+            waitForOfferRetest: "no",
+        },
+        vwapCorrection: { open: 0, volumeSum: 0, tradingSum: 0 },
+        marketCapInMillions: Constants.marketCaps.MU,
+        atr: {
+            average: 10,
+        },
+        keyLevels: { zones: [], otherLevels: [] },
+        fixedShares: [],
+        corePlan: `MU has been strong last 2 days possible due to the buy back program, i will long the first bids step up. above previous days low. `,
+        short: {
+            enabled: false,
+            entryAreas: [{ high: mulevel, low: 700 }],
+            finalTargets: [
+
+            ],
+            /*
+            gapDownAndGoDownPlan: {
+                buyersTrappedBelowThisLevel: mulevel,
+                midpointCheck: 796,
+            },*/
+            levelMomentumPlan: createDefaultLevelMomentumPlan(),
+        },
+        long: {
+            enabled: true,
+            entryAreas: [{ low: googleLong, high: 295 }],
+            finalTargets: [
+
+            ],
+            gapAndGoPlan: {
+                midpointCheck: 290,
+                nearAboveConsolidationRange: "gap level",
+            },
             levelMomentumPlan: createDefaultLevelMomentumPlan(),
         },
     },
