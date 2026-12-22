@@ -16,10 +16,10 @@ const createDefaultLevelMomentumPlan = (): TradingPlans.LevelMomentumPlan => ({
 });
 
 export const stockSelections: string[] = [
-    'ANT', 'VKTX', 'GOOGL'
+    'NVDA', 'MU'
 ];
 
-
+const nvdas6 = 135.13;
 const antlevel = 155.99;
 const amdswingsupport = 475;
 const amdyhigh = 594;
@@ -38,7 +38,7 @@ const crwdshort = 250;
 const crwdmidlong = 284;
 
 const vktxlevel = 30.65;
-const mulevel = 811.67;
+const mulevel = 764.38;
 const chwylong = 23.83;
 
 const metalongstart = 659;
@@ -54,14 +54,14 @@ export const stocksTradingPlans: TradingPlans.TradingPlans[] = [
         strongHold: true,
         bookmapPatternsToMonitor: [],
         analysis: {
-            gap: { pdc: 125.57 },
+            gap: { pdc: 141 },
             waitForBidRetest: "no",
             waitForOfferRetest: "no",
         },
         vwapCorrection: { open: 0, volumeSum: 0, tradingSum: 0 },
         marketCapInMillions: Constants.marketCaps.NVDA,
         atr: {
-            average: 10,
+            average: 9,
         },
         keyLevels: { zones: [] },
         fixedShares: [],
@@ -69,14 +69,13 @@ export const stocksTradingPlans: TradingPlans.TradingPlans[] = [
 • Target: premarket low 122.78, then 30% to 120`,
         short: {
             enabled: true,
-            entryAreas: [{ high: 124.5, low: 120 }],
+            entryAreas: [{ high: nvdas6, low: 130 }],
             finalTargets: [
-                { text: "122.73", partialCount: 1, atr: 0, rrr: 0, level: 122.73 },
-                { text: "120", partialCount: 3, atr: 0, rrr: 0, level: 120 },
+
             ],
-            gapAndCrapPlan: {
+            gapDownAndGoDownPlan: {
                 midpointCheck: 123,
-                nearBelowPreviousEventKeyLevel: "panic low 124.5"
+                buyersTrappedBelowThisLevel: 141,
             },
             levelMomentumPlan: createDefaultLevelMomentumPlan(),
         },
@@ -420,7 +419,7 @@ export const stocksTradingPlans: TradingPlans.TradingPlans[] = [
         strongHold: false,
         bookmapPatternsToMonitor: [],
         analysis: {
-            gap: { pdc: 859 },
+            gap: { pdc: 800 },
             waitForBidRetest: "no",
             waitForOfferRetest: "no",
         },
@@ -446,13 +445,13 @@ export const stocksTradingPlans: TradingPlans.TradingPlans[] = [
         },
         long: {
             enabled: true,
-            entryAreas: [{ low: mulevel, high: 820 }],
+            entryAreas: [{ high: 900, low: mulevel }],
             finalTargets: [
 
             ],
-            gapAndGoPlan: {
-                midpointCheck: 820,
-                nearAboveConsolidationRange: "gap level",
+            gapDownAndGoUpPlan: {
+                midpointCheck: 900,
+                nearAboveKeyEventLevel: mulevel,
             },
             levelMomentumPlan: createDefaultLevelMomentumPlan(),
         },
