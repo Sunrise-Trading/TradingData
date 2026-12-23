@@ -70,7 +70,7 @@ export const stocksTradingPlans: TradingPlans.TradingPlans[] = [
         short: {
             enabled: true,
             entryAreas: [{ high: nvdas6, low: 130 }],
-            finalTargets: [
+            structuralTargets: [
 
             ],
             gapDownAndGoDownPlan: {
@@ -82,7 +82,7 @@ export const stocksTradingPlans: TradingPlans.TradingPlans[] = [
         long: {
             enabled: false,
             entryAreas: [{ high: 200, low: 125 }],
-            finalTargets: [
+            structuralTargets: [
                 { text: "160", partialCount: 1, atr: 0, rrr: 0, level: 160 },
                 { text: "155", partialCount: 1, atr: 0, rrr: 0, level: 155 },
             ],
@@ -116,7 +116,7 @@ export const stocksTradingPlans: TradingPlans.TradingPlans[] = [
         short: {
             enabled: true,
             entryAreas: [],
-            finalTargets: [
+            structuralTargets: [
                 { text: "pm low", partialCount: 1, atr: 0, rrr: 0, level: amdpmlow },
                 { text: "final", partialCount: 1, atr: 0, rrr: 0, level: amdfinaltarget },
             ],
@@ -129,7 +129,7 @@ export const stocksTradingPlans: TradingPlans.TradingPlans[] = [
         long: {
             enabled: false,
             entryAreas: [],
-            finalTargets: [
+            structuralTargets: [
                 { text: "yesterday high", partialCount: 1, atr: 0, rrr: 0, level: amdyhigh },
                 { text: "500", partialCount: 1, atr: 0, rrr: 0, level: 500 },
             ],
@@ -167,7 +167,7 @@ export const stocksTradingPlans: TradingPlans.TradingPlans[] = [
         short: {
             enabled: true,
             entryAreas: [{ high: antlevel, low: 80 }],
-            finalTargets: [
+            structuralTargets: [
 
             ],
 
@@ -180,7 +180,7 @@ export const stocksTradingPlans: TradingPlans.TradingPlans[] = [
         long: {
             enabled: false,
             entryAreas: [],
-            finalTargets: [
+            structuralTargets: [
                 { text: "90", partialCount: 1, atr: 0, rrr: 0, level: 90 },
                 { text: "86", partialCount: 1, atr: 0, rrr: 0, level: 86 },
             ],
@@ -212,7 +212,7 @@ export const stocksTradingPlans: TradingPlans.TradingPlans[] = [
         short: {
             enabled: true,
             entryAreas: [{ high: mstrlevel, low: mstrmidshort }],
-            finalTargets: [
+            structuralTargets: [
                 { text: "65", partialCount: 1, atr: 0, rrr: 0, level: 65 },
                 { text: "60", partialCount: 1, atr: 0, rrr: 0, level: 60 },
             ],
@@ -225,7 +225,7 @@ export const stocksTradingPlans: TradingPlans.TradingPlans[] = [
         long: {
             enabled: true,
             entryAreas: [{ high: mstrmidlong, low: mstrlevel }],
-            finalTargets: [
+            structuralTargets: [
                 { text: "74", partialCount: 1, atr: 0, rrr: 0, level: 74 },
                 { text: "76", partialCount: 1, atr: 0, rrr: 0, level: 76 },
             ],
@@ -257,7 +257,7 @@ export const stocksTradingPlans: TradingPlans.TradingPlans[] = [
         short: {
             enabled: true,
             entryAreas: [{ high: crwdlevel, low: crwdshort }],
-            finalTargets: [
+            structuralTargets: [
                 { text: "mid point", partialCount: 1, atr: 0, rrr: 0, level: crwdshort },
                 { text: "245", partialCount: 1, atr: 0, rrr: 0, level: 245 },
             ],
@@ -270,7 +270,7 @@ export const stocksTradingPlans: TradingPlans.TradingPlans[] = [
         long: {
             enabled: true,
             entryAreas: [{ high: crwdmidlong, low: crwdlevel }],
-            finalTargets: [
+            structuralTargets: [
                 { text: "270-272", partialCount: 1, atr: 0, rrr: 0, level: 270 },
                 { text: "286", partialCount: 1, atr: 0, rrr: 0, level: 286 },
             ],
@@ -302,7 +302,7 @@ export const stocksTradingPlans: TradingPlans.TradingPlans[] = [
         short: {
             enabled: true,
             entryAreas: [{ high: tslasupport, low: 348 }],
-            finalTargets: [
+            structuralTargets: [
                 { text: "343", partialCount: 4, atr: 0, rrr: 0, level: 343 },
                 { text: "340", partialCount: 1, atr: 0, rrr: 0, level: 340 },
             ],
@@ -315,7 +315,7 @@ export const stocksTradingPlans: TradingPlans.TradingPlans[] = [
         long: {
             enabled: false,
             entryAreas: [{ high: 380, low: tslasupport }],
-            finalTargets: [
+            structuralTargets: [
                 { text: "370", partialCount: 1, atr: 0, rrr: 0, level: tslamidpoint },
                 { text: "380", partialCount: 3, atr: 0, rrr: 0, level: 380 },
             ],
@@ -348,7 +348,7 @@ export const stocksTradingPlans: TradingPlans.TradingPlans[] = [
         short: {
             enabled: false,
             entryAreas: [],
-            finalTargets: [
+            structuralTargets: [
 
             ],
             /*
@@ -361,7 +361,7 @@ export const stocksTradingPlans: TradingPlans.TradingPlans[] = [
         long: {
             enabled: true,
             entryAreas: [{ high: 47.38, low: mpyhigh }],
-            finalTargets: [
+            structuralTargets: [
 
             ],
             gapAndGoPlan: {
@@ -391,7 +391,7 @@ export const stocksTradingPlans: TradingPlans.TradingPlans[] = [
         short: {
             enabled: false,
             entryAreas: [{ high: mulevel, low: 700 }],
-            finalTargets: [
+            structuralTargets: [
 
             ],
             /*
@@ -404,7 +404,7 @@ export const stocksTradingPlans: TradingPlans.TradingPlans[] = [
         long: {
             enabled: true,
             entryAreas: [{ low: googleLong, high: 295 }],
-            finalTargets: [
+            structuralTargets: [
 
             ],
             gapAndGoPlan: {
@@ -434,7 +434,7 @@ export const stocksTradingPlans: TradingPlans.TradingPlans[] = [
         short: {
             enabled: true,
             entryAreas: [{ high: mulevel, low: 700 }],
-            finalTargets: [
+            structuralTargets: [
 
             ],
             gapDownAndGoDownPlan: {
@@ -446,7 +446,7 @@ export const stocksTradingPlans: TradingPlans.TradingPlans[] = [
         long: {
             enabled: true,
             entryAreas: [{ high: 900, low: mulevel }],
-            finalTargets: [
+            structuralTargets: [
 
             ],
             gapDownAndGoUpPlan: {
@@ -478,7 +478,7 @@ export const stocksTradingPlans: TradingPlans.TradingPlans[] = [
         short: {
             enabled: true,
             entryAreas: [{ high: metashortstart, low: metamiddle }],
-            finalTargets: [
+            structuralTargets: [
 
             ],
             gapAndCrapPlan: {
@@ -490,7 +490,7 @@ export const stocksTradingPlans: TradingPlans.TradingPlans[] = [
         long: {
             enabled: true,
             entryAreas: [{ high: metamiddle, low: metalongstart }],
-            finalTargets: [
+            structuralTargets: [
                 { text: "680", partialCount: 3, atr: 0, rrr: 0, level: 680 },
                 { text: "688", partialCount: 1, atr: 0, rrr: 0, level: 688 },
             ],
@@ -523,7 +523,7 @@ export const stocksTradingPlans: TradingPlans.TradingPlans[] = [
         short: {
             enabled: true,
             entryAreas: [{ high: orcllevel, low: 50 },],
-            finalTargets: [
+            structuralTargets: [
                 { text: "$5", partialCount: 3, atr: 0, rrr: 0, level: 100 },
             ],
             gapAndCrapPlan: {
@@ -535,7 +535,7 @@ export const stocksTradingPlans: TradingPlans.TradingPlans[] = [
         long: {
             enabled: true,
             entryAreas: [{ high: 110, low: orcllevel }],
-            finalTargets: [
+            structuralTargets: [
                 { text: "110", partialCount: 3, atr: 0, rrr: 0, level: 110 },
             ],
             gapAndGoPlan: {
@@ -566,7 +566,7 @@ export const stocksTradingPlans: TradingPlans.TradingPlans[] = [
         short: {
             enabled: true,
             entryAreas: [{ high: 271.39, low: 245 },],
-            finalTargets: [
+            structuralTargets: [
                 { text: "261", partialCount: 1, atr: 0, rrr: 0, level: 261 },
             ],
             gapAndCrapPlan: {
@@ -578,7 +578,7 @@ export const stocksTradingPlans: TradingPlans.TradingPlans[] = [
         long: {
             enabled: true,
             entryAreas: [{ high: 300, low: 271.39 }],
-            finalTargets: [
+            structuralTargets: [
                 { text: "280", partialCount: 1, atr: 0, rrr: 0, level: 280 },
             ],
 

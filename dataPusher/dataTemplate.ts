@@ -41,13 +41,13 @@ export const stocksTradingPlans: TradingPlans.TradingPlans[] = [
         short: {
             enabled: true,
             entryAreas: [],
-            finalTargets: [],
+            structuralTargets: [],
             levelMomentumPlan: createDefaultLevelMomentumPlan(),
         },
         long: {
             enabled: true,
             entryAreas: [],
-            finalTargets: [],
+            structuralTargets: [],
             levelMomentumPlan: createDefaultLevelMomentumPlan(),
         },
     },
@@ -71,13 +71,13 @@ export const stocksTradingPlans: TradingPlans.TradingPlans[] = [
         short: {
             enabled: true,
             entryAreas: [],
-            finalTargets: [],
+            structuralTargets: [],
             levelMomentumPlan: createDefaultLevelMomentumPlan(),
         },
         long: {
             enabled: true,
             entryAreas: [],
-            finalTargets: [],
+            structuralTargets: [],
             levelMomentumPlan: createDefaultLevelMomentumPlan(),
         },
     },

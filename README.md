@@ -23,7 +23,7 @@ npm install
 
 ## Daily setup levels
 
-`long.finalTargets` and `short.finalTargets` are independent lists of planned profit levels. Use `[]` to leave all exits discretionary. Each row has a positive price in `level` and a positive whole-number `partialCount`. The counts across all rows in one direction may reserve up to ten original partials. For example, counts of 1, 2 and 1 reserve four original partials. The remaining six can be managed as momentum exits once the enforcement policy is active.
+`long.structuralTargets` and `short.structuralTargets` are independent lists of planned profit levels. Use `[]` to leave all exits discretionary. Each row has a positive price in `level` and a positive whole-number `partialCount`. The counts across all rows in one direction may reserve up to ten original partials. For example, counts of 1, 2 and 1 reserve four original partials. The remaining six can be managed as momentum exits once the enforcement policy is active.
 
 Set `entryAreas` directly inside each stock's `long` and `short` objects in
 `dataPusher/data.ts`. These are the allowed entry prices for that direction in
@@ -36,7 +36,7 @@ long: {
         { low: 100, high: 105 },
         { low: 110 }, // no upper boundary
     ],
-    // firstTargetToAdd, finalTargets, setups, etc.
+    // firstTargetToAdd, structuralTargets, setups, etc.
 },
 short: {
     enabled: true,
@@ -44,7 +44,7 @@ short: {
         { low: 95, high: 100 },
         { high: 90 }, // no lower boundary
     ],
-    // firstTargetToAdd, finalTargets, setups, etc.
+    // firstTargetToAdd, structuralTargets, setups, etc.
 },
 ```
 

@@ -66,7 +66,7 @@ export interface SingleDirectionPlans {
      */
     entryAreas: EntryArea[],
     /** Zero or more explicit price targets. The sum of partialCount may not exceed ten. */
-    finalTargets: SingleExitTarget[],
+    structuralTargets: SingleExitTarget[],
     /* used strategies begin */
     levelMomentumPlan?: LevelMomentumPlan,
     vwapBounceFailPlan?: VwapBounceFailPlan,
