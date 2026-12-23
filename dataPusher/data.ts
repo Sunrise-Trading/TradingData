@@ -16,7 +16,7 @@ const createDefaultLevelMomentumPlan = (): TradingPlans.LevelMomentumPlan => ({
 });
 
 export const stockSelections: string[] = [
-    'NVDA', 'MU'
+    'MP', 'ANT'
 ];
 
 const nvdas6 = 135.13;
@@ -39,7 +39,7 @@ const crwdmidlong = 284;
 
 const vktxlevel = 30.65;
 const mulevel = 764.38;
-const chwylong = 23.83;
+const mpyhigh = 42.44;
 
 const metalongstart = 659;
 const metashortstart = 681;
@@ -171,8 +171,8 @@ export const stocksTradingPlans: TradingPlans.TradingPlans[] = [
 
             ],
 
-            gapDownAndGoDownPlan: {
-                nearBelowConsolidationRange: { high: antlevel, low: 80 },
+            gapAndCrapPlan: {
+                nearBelowPreviousEventKeyLevel: "sell the news",
                 midpointCheck: 80,
             },
             levelMomentumPlan: createDefaultLevelMomentumPlan(),
@@ -328,46 +328,46 @@ export const stocksTradingPlans: TradingPlans.TradingPlans[] = [
         },
     },
     {
-        symbol: 'VKTX',
+        symbol: 'MP',
         strongHold: false,
         bookmapPatternsToMonitor: [],
         analysis: {
-            gap: { pdc: 38 },
+            gap: { pdc: 40.83 },
             waitForBidRetest: "no",
             waitForOfferRetest: "no",
         },
         vwapCorrection: { open: 0, volumeSum: 0, tradingSum: 0 },
-        marketCapInMillions: Constants.marketCaps.VKTX,
+        marketCapInMillions: Constants.marketCaps.MP,
         atr: {
-            average: 2.37,
+            average: 2.8,
         },
         keyLevels: { zones: [], otherLevels: [] },
         fixedShares: [],
         corePlan: `gap up and faded, if lose yesterday high 318.05, its gain all gone for a new short.
         short bids breakdown below 318.05`,
         short: {
-            enabled: true,
-            entryAreas: [{ high: vktxlevel, low: 22.33 }],
-            finalTargets: [
-
-            ],
-            gapDownAndGoDownPlan: {
-                buyersTrappedBelowThisLevel: vktxlevel,
-                midpointCheck: 22,
-            },
-            levelMomentumPlan: createDefaultLevelMomentumPlan(),
-        },
-        long: {
             enabled: false,
-            entryAreas: [{ high: 24.6, low: chwylong }, { high: 26, low: 25.38 }],
+            entryAreas: [],
             finalTargets: [
 
             ],
             /*
-            gapAndGoPlan: {
-                midpointCheck: 26,
-                nearAboveConsolidationRange: "gap level",
+            gapDownAndGoDownPlan: {
+                buyersTrappedBelowThisLevel: vktxlevel,
+                midpointCheck: 22,
             },*/
+            levelMomentumPlan: createDefaultLevelMomentumPlan(),
+        },
+        long: {
+            enabled: true,
+            entryAreas: [{ high: 47.38, low: mpyhigh }],
+            finalTargets: [
+
+            ],
+            gapAndGoPlan: {
+                midpointCheck: 45,
+                nearAboveConsolidationRange: "32-42",
+            },
             levelMomentumPlan: createDefaultLevelMomentumPlan(),
         },
     },
