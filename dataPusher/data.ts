@@ -16,7 +16,7 @@ const createDefaultLevelMomentumPlan = (): TradingPlans.LevelMomentumPlan => ({
 });
 
 export const stockSelections: string[] = [
-    'MP', 'ANT'
+    'MSTR', 'HOOD'
 ];
 
 const nvdas6 = 135.13;
@@ -29,7 +29,7 @@ const amdpmlow = 451;
 const tslasupport = 357.64;
 const tslamidpoint = 370;
 
-const mstrlevel = 80;
+const mstrlevel = 61.71;
 const mstrmidlong = 73.6;
 const mstrmidshort = 53;
 
@@ -46,7 +46,7 @@ const metashortstart = 681;
 const metamiddle = 670;
 
 const orcllevel = 104.59;
-const googleLong = 290;
+const hoodlong = 78.19;
 
 export const stocksTradingPlans: TradingPlans.TradingPlans[] = [
     {
@@ -197,41 +197,41 @@ export const stocksTradingPlans: TradingPlans.TradingPlans[] = [
         strongHold: false,
         bookmapPatternsToMonitor: [],
         analysis: {
-            gap: { pdc: 83 },
+            gap: { pdc: 61.7 },
             waitForBidRetest: "no",
             waitForOfferRetest: "no",
         },
         vwapCorrection: { open: 0, volumeSum: 0, tradingSum: 0 },
         marketCapInMillions: Constants.marketCaps.MSTR,
         atr: {
-            average: 8,
+            average: 5.9,
         },
         keyLevels: { zones: [], otherLevels: [] },
         fixedShares: [],
         corePlan: `momentum short below 70.37. for long, must wait for a retest or use a bid below 70.37`,
         short: {
-            enabled: true,
+            enabled: false,
             entryAreas: [{ high: mstrlevel, low: mstrmidshort }],
             structuralTargets: [
                 { text: "65", partialCount: 1, atr: 0, rrr: 0, level: 65 },
                 { text: "60", partialCount: 1, atr: 0, rrr: 0, level: 60 },
             ],
+            /*
             gapDownAndGoDownPlan: {
                 buyersTrappedBelowThisLevel: mstrlevel,
                 midpointCheck: mstrmidshort,
-            },
+            },*/
             levelMomentumPlan: createDefaultLevelMomentumPlan(),
         },
         long: {
             enabled: true,
             entryAreas: [{ high: mstrmidlong, low: mstrlevel }],
             structuralTargets: [
-                { text: "74", partialCount: 1, atr: 0, rrr: 0, level: 74 },
-                { text: "76", partialCount: 1, atr: 0, rrr: 0, level: 76 },
+                { text: "66", partialCount: 5, atr: 0, rrr: 0, level: 66 },
             ],
-            gapDownAndGoUpPlan: {
+            gapAndGoPlan: {
                 midpointCheck: mstrmidlong,
-                nearAboveSupport: { high: mstrmidlong, low: mstrlevel },
+                nearAboveConsolidationRange: "recent ant research"
             },
             levelMomentumPlan: createDefaultLevelMomentumPlan(),
         },
@@ -372,18 +372,18 @@ export const stocksTradingPlans: TradingPlans.TradingPlans[] = [
         },
     },
     {
-        symbol: 'GOOGL',
+        symbol: 'HOOD',
         strongHold: false,
         bookmapPatternsToMonitor: [],
         analysis: {
-            gap: { pdc: 282 },
+            gap: { pdc: 75 },
             waitForBidRetest: "no",
             waitForOfferRetest: "no",
         },
         vwapCorrection: { open: 0, volumeSum: 0, tradingSum: 0 },
-        marketCapInMillions: Constants.marketCaps.MU,
+        marketCapInMillions: Constants.marketCaps.HOOD,
         atr: {
-            average: 10,
+            average: 4,
         },
         keyLevels: { zones: [], otherLevels: [] },
         fixedShares: [],
@@ -403,7 +403,7 @@ export const stocksTradingPlans: TradingPlans.TradingPlans[] = [
         },
         long: {
             enabled: true,
-            entryAreas: [{ low: googleLong, high: 295 }],
+            entryAreas: [{ low: 76.36, high: 295 }],
             structuralTargets: [
 
             ],
